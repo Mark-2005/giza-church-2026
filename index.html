@@ -305,12 +305,6 @@
             <span>جرّب المسح (موبايل)</span>
           </button>
 
-          <button id="openSetupBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-panel hover:border-amber-500/60 text-xs sm:text-sm font-semibold transition">
-            <i data-lucide="wifi" class="w-4 h-4 theme-accent"></i>
-            <span class="hidden sm:inline">ربط الشاشة بالموبايلات</span>
-            <span class="sm:hidden">الربط</span>
-          </button>
-
           <button id="toggleScrollBtn" type="button" title="تمرير تلقائي للشاشة" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl glass-panel hover:border-amber-500/60 text-xs font-semibold transition">
             <span id="scrollIconSlot" class="inline-flex items-center"><i data-lucide="play" class="w-4 h-4 theme-accent"></i></span>
             <span class="hidden md:inline">تمرير تلقائي</span>
@@ -354,13 +348,10 @@
             <div id="qrcodeContainer" class="qr-wrapper w-[220px] h-[220px] flex items-center justify-center"></div>
           </div>
 
-          <!-- Hosting / Embed Warning Banner (shown automatically if opened inside Google Sites iframe or local file without public URL) -->
+          <!-- Hosting / Embed Warning Banner -->
           <div id="qrWarningBanner" class="hidden rounded-2xl theme-danger-box p-3 mb-3 text-xs leading-relaxed text-right">
-            <p class="font-extrabold mb-1">⚠️ تنبيه هام لتشغيل مسح الكود على iOS و Android:</p>
+            <p class="font-extrabold mb-1">⚠️ تنبيه:</p>
             <p id="qrWarningText"></p>
-            <button id="qrWarningFixBtn" type="button" class="mt-2 w-full py-1.5 px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition">
-              إعداد رابط الموبايل الآن
-            </button>
           </div>
 
           <div class="rounded-2xl theme-accent-box p-4 mb-4">
@@ -383,7 +374,7 @@
           </div>
 
           <p id="qrModeHint" class="mt-3 text-[11px] theme-muted leading-relaxed">
-            وضع العرض التجريبي (للتجربة الفورية). اضغط «ربط الشاشة بالموبايلات» لربطه بقاعدة بيانات مجانية في دقيقتين.
+            امسح الكود بكاميرا موبايلك (iOS أو Android) وهتظهر مشاركتك على الشاشة فوراً.
           </p>
         </div>
       </aside>
@@ -549,64 +540,16 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL 2: LIVE MULTI-PHONE SYNC SETUP (FIREBASE REST)
-       ========================================================= -->
-  <div id="setupModal" class="fixed inset-0 z-50 hidden items-center justify-center theme-modal-backdrop backdrop-blur-sm p-4">
-    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 relative max-h-[90vh] overflow-y-auto">
-      <button id="closeSetupBtn" type="button" class="absolute top-4 left-4 p-2 rounded-full theme-subtle-btn transition" aria-label="إغلاق">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-
-      <div class="flex items-center gap-2 theme-accent font-extrabold text-lg mb-2">
-        <i data-lucide="wifi" class="w-5 h-5"></i>
-        <span>تشغيل التحديث المباشر على iOS و Android</span>
-      </div>
-
-      <p class="text-xs sm:text-sm theme-secondary leading-relaxed mb-4">
-        عشان أي شخص في الكنيسة يمسح الـ QR Code بكاميرا iOS أو Android وتفتح له الصفحة فوراً وتظهر إجابته على شاشة العرض بدون Refresh:
-      </p>
-
-      <ol class="text-xs sm:text-sm space-y-2.5 mb-5 list-decimal list-inside theme-code-box rounded-2xl p-4 leading-relaxed">
-        <li>ارفع ملف <code>index.html</code> مجاناً على <strong>Netlify Drop</strong> (app.netlify.com/drop) أو <strong>GitHub Pages</strong> — <strong>لا تعتمد على Google Sites</strong> لأن Google Sites يضع الكود داخل iframe مغلق يمنع الموبايل من فتح صفحة المشاركة.</li>
-        <li>أنشئ قاعدة بيانات مجانية على <strong>Firebase Realtime Database</strong> (بصلاحية قراءة وكتابة عامة / Test Mode) والصق رابطها أدناه:</li>
-      </ol>
-
-      <form id="setupForm" class="space-y-4">
-        <div>
-          <label for="hostedUrlInput" class="block text-xs font-bold theme-secondary mb-1.5">رابط الصفحة العام بعد الرفع (يُكتشف تلقائياً على Netlify / GitHub Pages)</label>
-          <input id="hostedUrlInput" type="url" dir="ltr" placeholder="https://giza-church-2026.netlify.app/" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-left" />
-        </div>
-
-        <div>
-          <label for="firebaseUrlInput" class="block text-xs font-bold theme-secondary mb-1.5">رابط Firebase Realtime Database (للمزامنة الفورية بين الموبايلات والشاشة)</label>
-          <input id="firebaseUrlInput" type="url" dir="ltr" placeholder="https://my-project-default-rtdb.firebaseio.com" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-left" />
-          <p class="text-[11px] theme-muted mt-1">الـ QR Code هيتحدث تلقائياً ويحمل رابط قاعدة البيانات، فالمستخدم مش هيحتاج يكتب أي إعدادات.</p>
-        </div>
-
-        <div class="flex items-center gap-2 pt-1">
-          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition">
-            حفظ وتحديث الـ QR Code
-          </button>
-          <button id="resetSyncBtn" type="button" class="py-2.5 px-4 rounded-xl theme-subtle-btn text-xs font-bold transition">
-            الوضع التجريبي
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     (function () {
       'use strict';
 
       // =========================================================================
-      // OPTIONAL PRE-CONFIG: Fill these in once before uploading to Netlify/GitHub
-      // so every screen opens pre-connected with zero manual setup!
+      // PRE-CONFIGURED LIVE SYNC (Giza Evangelical Church — 2026)
       // =========================================================================
       const DEFAULT_CONFIG = {
-        hostedUrl: '',   // e.g. 'https://giza-church-2026.netlify.app/' (auto-detected if left empty on Netlify/GitHub)
-        firebaseUrl: ''  // e.g. 'https://your-project-default-rtdb.firebaseio.com'
+        hostedUrl: 'https://mark-2005.github.io/giza-church-2026/',
+        firebaseUrl: 'https://new-year-eve-qrcode-default-rtdb.firebaseio.com'
       };
       // Set to 'submit' ONLY if you create a dedicated mobile-only submit page
       const DEFAULT_MODE = 'display';
@@ -699,7 +642,6 @@
         qrcodeContainer: document.getElementById('qrcodeContainer'),
         qrWarningBanner: document.getElementById('qrWarningBanner'),
         qrWarningText: document.getElementById('qrWarningText'),
-        qrWarningFixBtn: document.getElementById('qrWarningFixBtn'),
         wallContainer: document.getElementById('wallContainer'),
         emptyWallState: document.getElementById('emptyWallState'),
         totalCountBadge: document.getElementById('totalCountBadge'),
@@ -712,7 +654,6 @@
         retrySyncBtn: document.getElementById('retrySyncBtn'),
         openSimulatorBtn: document.getElementById('openSimulatorBtn'),
         addQuickNoteBtn: document.getElementById('addQuickNoteBtn'),
-        openSetupBtn: document.getElementById('openSetupBtn'),
         toggleScrollBtn: document.getElementById('toggleScrollBtn'),
         scrollIconSlot: document.getElementById('scrollIconSlot'),
         exportBtn: document.getElementById('exportBtn'),
@@ -740,12 +681,6 @@
         simInputsList: document.getElementById('simInputsList'),
         simAddAnotherBtn: document.getElementById('simAddAnotherBtn'),
         simNameInput: document.getElementById('simNameInput'),
-        setupModal: document.getElementById('setupModal'),
-        closeSetupBtn: document.getElementById('closeSetupBtn'),
-        setupForm: document.getElementById('setupForm'),
-        hostedUrlInput: document.getElementById('hostedUrlInput'),
-        firebaseUrlInput: document.getElementById('firebaseUrlInput'),
-        resetSyncBtn: document.getElementById('resetSyncBtn'),
         toast: document.getElementById('toast'),
         toastText: document.getElementById('toastText')
       };
@@ -819,13 +754,8 @@
       function buildSubmitUrl() {
         const base = getBaseShareUrl();
         if (!base) return '';
-        const params = new URLSearchParams();
-        params.set('mode', 'submit');
-        const fb = normalizeFirebaseUrl(state.config.firebaseUrl);
-        if (fb) {
-          params.set('db', fb);
-        }
-        return `${base}?${params.toString()}`;
+        // Short, clean URL (Firebase DB is pre-configured inside the page for ultra-fast iOS/Android scanning)
+        return `${base}?mode=submit`;
       }
 
       // Lightweight self-contained ISO/IEC 18004 QR Code (Byte mode, ECC-L, Versions 1-10) SVG generator
@@ -1075,11 +1005,11 @@
         }
 
         if (state.config.firebaseUrl) {
-          els.qrModeHint.textContent = 'متصل بقاعدة البيانات المباشرة — أي شخص يمسح الكود من iOS أو Android هتظهر إجابته هنا فوراً.';
-          els.syncStatusText.textContent = 'متصل مباشر (Firebase)';
-        } else {
-          els.qrModeHint.textContent = 'وضع العرض التجريبي (للتجربة الفورية). اضغط «ربط الشاشة بالموبايلات» لتفعيل المزامنة عبر الإنترنت.';
+          els.qrModeHint.textContent = 'امسح الكود بكاميرا موبايلك (iOS أو Android) وهتظهر مشاركتك على الشاشة فوراً.';
           els.syncStatusText.textContent = 'تحديث تلقائي مباشر';
+        } else {
+          els.qrModeHint.textContent = 'وضع العرض المحلي التجريبي.';
+          els.syncStatusText.textContent = 'وضع تجريبي';
         }
       }
 
@@ -1590,48 +1520,12 @@
         copyText(buildSubmitUrl());
       });
 
-      // Setup Modal
-      function openSetupModal() {
-        els.hostedUrlInput.value = state.config.hostedUrl || '';
-        els.firebaseUrlInput.value = state.config.firebaseUrl || '';
-        openModal(els.setupModal);
-      }
-
-      els.openSetupBtn.addEventListener('click', openSetupModal);
-      els.qrWarningFixBtn.addEventListener('click', openSetupModal);
-      els.closeSetupBtn.addEventListener('click', () => closeModal(els.setupModal));
-      els.setupModal.addEventListener('click', (e) => {
-        if (e.target === els.setupModal) closeModal(els.setupModal);
-      });
-
-      els.setupForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.config.hostedUrl = els.hostedUrlInput.value.trim();
-        state.config.firebaseUrl = normalizeFirebaseUrl(els.firebaseUrlInput.value);
-        safeSet(STORAGE_KEY_CONFIG, state.config);
-        closeModal(els.setupModal);
-        renderQRCode();
-        startPollingIfConfigured();
-        showToast('تم حفظ الإعدادات وتحديث الـ QR Code');
-      });
-
-      els.resetSyncBtn.addEventListener('click', () => {
-        state.config.firebaseUrl = '';
-        safeSet(STORAGE_KEY_CONFIG, state.config);
-        stopPolling();
-        els.syncErrorBanner.classList.add('hidden');
-        closeModal(els.setupModal);
-        renderQRCode();
-        showToast('تم الرجوع للوضع التجريبي المحلي');
-      });
-
       els.retrySyncBtn.addEventListener('click', pollFirebaseOnce);
 
       // Escape key closes modals
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeModal(els.simulatorModal);
-          closeModal(els.setupModal);
         }
       });
 
@@ -1707,10 +1601,10 @@
 
       // --- Initialization ---
       function init() {
-        const savedConfig = safeGet(STORAGE_KEY_CONFIG, null);
-        if (savedConfig) {
-          state.config = { ...state.config, ...savedConfig };
-        }
+        state.config = {
+          hostedUrl: DEFAULT_CONFIG.hostedUrl,
+          firebaseUrl: DEFAULT_CONFIG.firebaseUrl
+        };
 
         const savedTheme = safeGet(STORAGE_KEY_THEME, false);
         state.lightTheme = Boolean(savedTheme);
