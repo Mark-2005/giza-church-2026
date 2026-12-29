@@ -300,14 +300,9 @@
 
         <!-- Toolbar Controls -->
         <div class="flex items-center gap-2 flex-wrap">
-          <button id="openSimulatorBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-md shadow-amber-500/20">
-            <i data-lucide="smartphone" class="w-4 h-4"></i>
-            <span>جرّب المسح (موبايل)</span>
-          </button>
-
-          <button id="toggleScrollBtn" type="button" title="تمرير تلقائي للشاشة" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl glass-panel hover:border-amber-500/60 text-xs font-semibold transition">
-            <span id="scrollIconSlot" class="inline-flex items-center"><i data-lucide="play" class="w-4 h-4 theme-accent"></i></span>
-            <span class="hidden md:inline">تمرير تلقائي</span>
+          <button id="deleteAllBtn" type="button" title="مسح كل المشاركات" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl theme-danger-btn text-xs sm:text-sm font-bold transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>مسح كل المشاركات</span>
           </button>
 
           <button id="exportBtn" type="button" title="تصدير كل المشاركات" class="p-2 rounded-xl glass-panel hover:border-amber-500/60 transition">
@@ -331,11 +326,6 @@
       <!-- RIGHT SIDE (RTL): QR CODE & WELCOME PROMPT -->
       <aside class="lg:col-span-4 lg:sticky lg:top-24">
         <div class="glass-panel rounded-3xl p-6 text-center relative overflow-hidden">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full theme-accent-box theme-accent text-xs font-bold mb-3">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>حائط الشكر — 2026</span>
-          </div>
-
           <h2 class="text-2xl sm:text-3xl font-black leading-snug mb-1">
             أهلاً بيك في وسط عيلتك
           </h2>
@@ -355,7 +345,6 @@
           </div>
 
           <div class="rounded-2xl theme-accent-box p-4 mb-4">
-            <p class="text-xs uppercase tracking-wider theme-accent font-extrabold mb-1">امسح الكود وجاوب على السؤال:</p>
             <p class="text-base sm:text-lg font-bold leading-relaxed">
               «اكتب حاجة أو أكتر تحب تشكر ربنا عليها حصلت معاك خلال 2026»
             </p>
@@ -652,10 +641,8 @@
         syncErrorBanner: document.getElementById('syncErrorBanner'),
         syncErrorText: document.getElementById('syncErrorText'),
         retrySyncBtn: document.getElementById('retrySyncBtn'),
-        openSimulatorBtn: document.getElementById('openSimulatorBtn'),
+        deleteAllBtn: document.getElementById('deleteAllBtn'),
         addQuickNoteBtn: document.getElementById('addQuickNoteBtn'),
-        toggleScrollBtn: document.getElementById('toggleScrollBtn'),
-        scrollIconSlot: document.getElementById('scrollIconSlot'),
         exportBtn: document.getElementById('exportBtn'),
         themeToggleBtn: document.getElementById('themeToggleBtn'),
         themeIconSlot: document.getElementById('themeIconSlot'),
@@ -1239,6 +1226,43 @@
         showToast('تم حذف المشاركة من الشاشة');
       }
 
+      async function deleteAllItems() {
+        if (state.items.length === 0) {
+          showToast('لا توجد مشاركات لمسحها');
+          return;
+        }
+        const confirmed = window.confirm('هل أنت متأكد من مسح جميع المشاركات من الشاشة وقاعدة البيانات؟');
+        if (!confirmed) return;
+
+        state.items = [];
+        state.knownIds.clear();
+        safeSet(STORAGE_KEY_ITEMS, []);
+        renderWall();
+
+        const fb = normalizeFirebaseUrl(state.config.firebaseUrl);
+        if (fb) {
+          try {
+            const res = await fetch(`${fb}/gratitude2026.json`, {
+              method: 'DELETE'
+            });
+            if (!res.ok) {
+              showToast('تم المسح من الشاشة (تعذر المسح من قاعدة البيانات)');
+              return;
+            }
+          } catch (e) {
+            showToast('تم المسح من الشاشة (تعذر المسح من قاعدة البيانات)');
+            return;
+          }
+        }
+
+        if (bc) {
+          try {
+            bc.postMessage({ type: 'CLEAR_ALL' });
+          } catch (e) {}
+        }
+        showToast('تم مسح جميع المشاركات بنجاح');
+      }
+
       async function pollFirebaseOnce() {
         const fb = normalizeFirebaseUrl(state.config.firebaseUrl);
         if (!fb) return;
@@ -1325,6 +1349,10 @@
           } else if (msg.type === 'DELETE_ENTRY' && msg.id) {
             state.items = state.items.filter((x) => x.id !== msg.id);
             if (state.mode === 'display') renderWall();
+          } else if (msg.type === 'CLEAR_ALL') {
+            state.items = [];
+            state.knownIds.clear();
+            if (state.mode === 'display') renderWall();
           }
         };
       }
@@ -1348,35 +1376,6 @@
           } catch (e) {}
         }
       });
-
-      // --- Auto-Scroll for Large Screens ---
-      function toggleAutoScroll() {
-        state.autoScroll = !state.autoScroll;
-        if (state.autoScrollTimer) {
-          clearInterval(state.autoScrollTimer);
-          state.autoScrollTimer = null;
-        }
-
-        if (state.autoScroll) {
-          els.toggleScrollBtn.classList.add('theme-accent-btn');
-          els.scrollIconSlot.innerHTML = '<i data-lucide="pause" class="w-4 h-4 theme-accent"></i>';
-          state.autoScrollTimer = setInterval(() => {
-            const box = els.wallContainer;
-            if (box.scrollHeight <= box.clientHeight + 10) return;
-            if (box.scrollTop + box.clientHeight >= box.scrollHeight - 4) {
-              box.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-              box.scrollTop += 1;
-            }
-          }, 35);
-          showToast('تم تشغيل التمرير التلقائي للشاشة');
-        } else {
-          els.toggleScrollBtn.classList.remove('theme-accent-btn');
-          els.scrollIconSlot.innerHTML = '<i data-lucide="play" class="w-4 h-4 theme-accent"></i>';
-          showToast('تم إيقاف التمرير التلقائي');
-        }
-        if (typeof lucide !== 'undefined') lucide.createIcons();
-      }
 
       // --- Copy Clipboard with Fallback ---
       function copyText(text) {
@@ -1420,14 +1419,12 @@
       }
 
       // --- Event Listeners ---
-      els.openSimulatorBtn.addEventListener('click', () => {
+      els.deleteAllBtn.addEventListener('click', deleteAllItems);
+
+      els.addQuickNoteBtn.addEventListener('click', () => {
         resetDynamicInputs(els.simInputsList, 1);
         els.simNameInput.value = '';
         openModal(els.simulatorModal);
-      });
-
-      els.addQuickNoteBtn.addEventListener('click', () => {
-        els.openSimulatorBtn.click();
       });
 
       els.closeSimulatorBtn.addEventListener('click', () => closeModal(els.simulatorModal));
@@ -1592,8 +1589,6 @@
         }
       });
 
-      els.toggleScrollBtn.addEventListener('click', toggleAutoScroll);
-
       window.addEventListener('hashchange', () => {
         parseRouteFromUrl();
         applyViewMode();
@@ -1611,7 +1606,7 @@
         applyTheme();
 
         const savedItems = safeGet(STORAGE_KEY_ITEMS, null);
-        if (Array.isArray(savedItems) && savedItems.length > 0) {
+        if (Array.isArray(savedItems)) {
           state.items = savedItems;
         } else {
           state.items = SAMPLE_ITEMS.slice();
