@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>كنيسة الجيزة الإنجيلية — شكر 2026</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap');
+
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #131c33;
+      --bg-card: rgba(30, 41, 69, 0.78);
+      --bg-header: rgba(2, 6, 23, 0.55);
+      --bg-input: rgba(15, 23, 42, 0.65);
+      --bg-subtle: rgba(255, 255, 255, 0.08);
+      --bg-subtle-hover: rgba(255, 255, 255, 0.14);
+      --bg-accent-soft: rgba(251, 191, 36, 0.12);
+      --bg-accent-soft-hover: rgba(251, 191, 36, 0.22);
+      --bg-code-box: rgba(2, 6, 23, 0.45);
+      --bg-danger-soft: rgba(244, 63, 94, 0.15);
+      --bg-danger-soft-hover: rgba(244, 63, 94, 0.28);
+      --bg-success-soft: rgba(16, 185, 129, 0.18);
+      --border-subtle: rgba(251, 191, 36, 0.2);
+      --border-neutral: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(251, 191, 36, 0.32);
+      --border-danger: rgba(244, 63, 94, 0.32);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-placeholder: rgba(203, 213, 225, 0.5);
+      --accent-gold: #fbbf24;
+      --accent-warm: #f59e0b;
+      --text-danger: #fda4af;
+      --text-success: #34d399;
+      --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.45);
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+    }
+
+    body.light-theme {
+      --bg-primary: #faf6ef;
+      --bg-secondary: #f2eadc;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-header: rgba(255, 252, 245, 0.88);
+      --bg-input: #ffffff;
+      --bg-subtle: rgba(15, 23, 42, 0.06);
+      --bg-subtle-hover: rgba(15, 23, 42, 0.11);
+      --bg-accent-soft: rgba(217, 119, 6, 0.11);
+      --bg-accent-soft-hover: rgba(217, 119, 6, 0.18);
+      --bg-code-box: rgba(245, 239, 230, 0.9);
+      --bg-danger-soft: rgba(225, 29, 72, 0.1);
+      --bg-danger-soft-hover: rgba(225, 29, 72, 0.18);
+      --bg-success-soft: rgba(5, 150, 105, 0.12);
+      --border-subtle: rgba(180, 115, 24, 0.22);
+      --border-neutral: rgba(15, 23, 42, 0.14);
+      --border-accent: rgba(180, 83, 9, 0.3);
+      --border-danger: rgba(190, 18, 60, 0.28);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-placeholder: #94a3b8;
+      --accent-gold: #b45309;
+      --accent-warm: #d97706;
+      --text-danger: #be123c;
+      --text-success: #047857;
+      --card-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+      --modal-backdrop: rgba(15, 23, 42, 0.5);
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 45%);
+    }
+
+    body.light-theme .ambient-bg {
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.07) 0%, transparent 45%);
+    }
+
+    /* Theme-aware semantic utility classes */
+    .theme-header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .theme-accent {
+      color: var(--accent-gold);
+    }
+
+    .theme-secondary {
+      color: var(--text-secondary);
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-danger-text {
+      color: var(--text-danger);
+    }
+
+    .theme-success-text {
+      color: var(--text-success);
+    }
+
+    .theme-accent-box {
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--border-accent);
+    }
+
+    .theme-danger-box {
+      background: var(--bg-danger-soft);
+      border: 1px solid var(--border-danger);
+      color: var(--text-danger);
+    }
+
+    .theme-danger-btn {
+      background: var(--bg-danger-soft);
+      border: 1px solid var(--border-danger);
+      color: var(--text-danger);
+    }
+    .theme-danger-btn:hover {
+      background: var(--bg-danger-soft-hover);
+    }
+
+    .theme-subtle-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-neutral);
+      color: var(--text-primary);
+    }
+    .theme-subtle-btn:hover {
+      background: var(--bg-subtle-hover);
+    }
+
+    .theme-accent-btn {
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-gold);
+    }
+    .theme-accent-btn:hover {
+      background: var(--bg-accent-soft-hover);
+    }
+
+    .theme-dashed-btn {
+      border: 1.5px dashed var(--border-accent);
+      color: var(--accent-gold);
+    }
+    .theme-dashed-btn:hover {
+      background: var(--bg-accent-soft);
+      border-color: var(--accent-gold);
+    }
+
+    .theme-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-neutral);
+      color: var(--text-primary);
+      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    }
+    .theme-input::placeholder {
+      color: var(--text-placeholder);
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent-warm);
+      box-shadow: 0 0 0 3px var(--bg-accent-soft);
+    }
+
+    .theme-divider {
+      border-top: 1px solid var(--border-neutral);
+    }
+
+    .theme-code-box {
+      background: var(--bg-code-box);
+      border: 1px solid var(--border-neutral);
+      color: var(--text-secondary);
+    }
+
+    .theme-modal-backdrop {
+      background: var(--modal-backdrop);
+    }
+
+    .theme-badge-sample {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-neutral);
+    }
+
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.95);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes goldGlowPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5);
+        border-color: rgba(245, 158, 11, 0.85);
+      }
+      100% {
+        box-shadow: 0 0 28px 6px rgba(245, 158, 11, 0);
+        border-color: var(--border-subtle);
+      }
+    }
+
+    .card-new {
+      animation: cardPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, goldGlowPulse 2.4s ease-out;
+    }
+
+    .qr-wrapper canvas,
+    .qr-wrapper img,
+    .qr-wrapper svg {
+      margin: 0 auto;
+      display: block;
+      max-width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+    }
+
+    /* Custom subtle scrollbar for the live wall */
+    .wall-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .wall-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .wall-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-accent);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="ambient-bg selection:bg-amber-400/30">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-full bg-amber-500 text-slate-950 font-bold text-sm shadow-2xl transition-all max-w-[90vw] text-center">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: BIG SCREEN / PROJECTOR DISPLAY MODE (QR + LIVE WALL)
+       ========================================================= -->
+  <div id="displayView" class="min-h-[100dvh] flex flex-col">
+    <!-- Top Header -->
+    <header class="w-full px-4 sm:px-6 lg:px-8 py-3.5 theme-header sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+        <!-- Brand / Church Identity -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/20 shrink-0">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 3v18M7 9h10" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight">كنيسة الجيزة الإنجيلية</h1>
+            <div class="flex items-center gap-2 text-xs theme-secondary">
+              <span class="inline-flex items-center gap-1.5">
+                <span id="liveDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="syncStatusText">تحديث تلقائي مباشر</span>
+              </span>
+              <span>•</span>
+              <span><strong id="totalCountBadge" class="theme-accent font-extrabold">0</strong> مشاركة شكر</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar Controls -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="openSimulatorBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-md shadow-amber-500/20">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span>جرّب المسح (موبايل)</span>
+          </button>
+
+          <button id="openSetupBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-panel hover:border-amber-500/60 text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="wifi" class="w-4 h-4 theme-accent"></i>
+            <span class="hidden sm:inline">ربط الشاشة بالموبايلات</span>
+            <span class="sm:hidden">الربط</span>
+          </button>
+
+          <button id="toggleScrollBtn" type="button" title="تمرير تلقائي للشاشة" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl glass-panel hover:border-amber-500/60 text-xs font-semibold transition">
+            <span id="scrollIconSlot" class="inline-flex items-center"><i data-lucide="play" class="w-4 h-4 theme-accent"></i></span>
+            <span class="hidden md:inline">تمرير تلقائي</span>
+          </button>
+
+          <button id="exportBtn" type="button" title="تصدير كل المشاركات" class="p-2 rounded-xl glass-panel hover:border-amber-500/60 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+          </button>
+
+          <button id="themeToggleBtn" type="button" title="تغيير المظهر" class="p-2 rounded-xl glass-panel hover:border-amber-500/60 transition">
+            <span id="themeIconSlot" class="inline-flex items-center"><i data-lucide="sun" class="w-4 h-4"></i></span>
+          </button>
+
+          <button id="fullscreenBtn" type="button" title="ملء الشاشة" class="p-2 rounded-xl glass-panel hover:border-amber-500/60 transition">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Screen: QR Code Beside Live Answers Wall -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- RIGHT SIDE (RTL): QR CODE & WELCOME PROMPT -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24">
+        <div class="glass-panel rounded-3xl p-6 text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full theme-accent-box theme-accent text-xs font-bold mb-3">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>حائط الشكر — 2026</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-black leading-snug mb-1">
+            أهلاً بيك في وسط عيلتك
+          </h2>
+          <p class="theme-accent font-extrabold text-base sm:text-lg mb-4">
+            كنيسة الجيزة الإنجيلية
+          </p>
+
+          <!-- QR Code Card (Always crisp white background + black modules + wide quiet zone for iOS/Android cameras) -->
+          <div class="bg-white p-4 rounded-2xl inline-block shadow-lg mb-3 border-4 border-amber-500/35">
+            <div id="qrcodeContainer" class="qr-wrapper w-[220px] h-[220px] flex items-center justify-center"></div>
+          </div>
+
+          <!-- Hosting / Embed Warning Banner (shown automatically if opened inside Google Sites iframe or local file without public URL) -->
+          <div id="qrWarningBanner" class="hidden rounded-2xl theme-danger-box p-3 mb-3 text-xs leading-relaxed text-right">
+            <p class="font-extrabold mb-1">⚠️ تنبيه هام لتشغيل مسح الكود على iOS و Android:</p>
+            <p id="qrWarningText"></p>
+            <button id="qrWarningFixBtn" type="button" class="mt-2 w-full py-1.5 px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition">
+              إعداد رابط الموبايل الآن
+            </button>
+          </div>
+
+          <div class="rounded-2xl theme-accent-box p-4 mb-4">
+            <p class="text-xs uppercase tracking-wider theme-accent font-extrabold mb-1">امسح الكود وجاوب على السؤال:</p>
+            <p class="text-base sm:text-lg font-bold leading-relaxed">
+              «اكتب حاجة أو أكتر تحب تشكر ربنا عليها حصلت معاك خلال 2026»
+            </p>
+          </div>
+
+          <!-- Quick actions under QR -->
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <button id="switchToSubmitBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl theme-subtle-btn text-xs font-bold transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5 theme-accent"></i>
+              <span>فتح صفحة المشاركة هنا</span>
+            </button>
+            <button id="copyShareLinkBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl theme-subtle-btn text-xs font-bold transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5 theme-accent"></i>
+              <span>نسخ الرابط</span>
+            </button>
+          </div>
+
+          <p id="qrModeHint" class="mt-3 text-[11px] theme-muted leading-relaxed">
+            وضع العرض التجريبي (للتجربة الفورية). اضغط «ربط الشاشة بالموبايلات» لربطه بقاعدة بيانات مجانية في دقيقتين.
+          </p>
+        </div>
+      </aside>
+
+      <!-- LEFT SIDE (RTL): AUTO-UPDATING LIVE GRATITUDE WALL -->
+      <section class="lg:col-span-8 flex flex-col gap-4">
+        <!-- Wall Subheader -->
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg sm:text-xl font-extrabold">مشاركات العائلة المباشرة</h3>
+            <span id="lastUpdatedLabel" class="text-xs theme-muted hidden sm:inline"></span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="clearSamplesBtn" type="button" class="hidden text-xs px-3 py-1.5 rounded-lg theme-danger-btn font-bold transition">
+              مسح الأمثلة التجريبية
+            </button>
+            <button id="addQuickNoteBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg theme-accent-btn font-bold transition inline-flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>إضافة سريعة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Connection Warning Banner (if Firebase fails) -->
+        <div id="syncErrorBanner" class="hidden rounded-2xl theme-danger-box px-4 py-3 text-sm flex items-center justify-between gap-3">
+          <span id="syncErrorText"></span>
+          <button id="retrySyncBtn" type="button" class="px-3 py-1 rounded-lg theme-danger-btn text-xs font-bold shrink-0">إعادة المحاولة</button>
+        </div>
+
+        <!-- Live Cards Grid -->
+        <div id="wallContainer" class="wall-scroll grid grid-cols-1 sm:grid-cols-2 gap-4 lg:max-h-[calc(100vh-11.5rem)] lg:overflow-y-auto lg:pl-1 pb-6">
+          <!-- Cards rendered dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyWallState" class="hidden glass-panel rounded-3xl p-12 text-center">
+          <div class="w-14 h-14 rounded-2xl theme-accent-box theme-accent flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="heart-handshake" class="w-7 h-7"></i>
+          </div>
+          <h4 class="text-lg font-bold mb-1">في انتظار أول مشاركة شكر!</h4>
+          <p class="text-sm theme-secondary">امسح الـ QR Code بكاميرا موبايلك واكتب حاجة تحب تشكر ربنا عليها في 2026، وهتظهر هنا فوراً.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: MOBILE GUEST SUBMIT MODE (SHOWN WHEN SCANNING QR)
+       ========================================================= -->
+  <div id="submitView" class="hidden min-h-[100dvh] flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md">
+      <!-- Top Bar -->
+      <div class="flex justify-between items-center mb-4">
+        <button id="backToDisplayBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold theme-secondary hover:opacity-100 transition">
+          <i data-lucide="monitor" class="w-4 h-4 theme-accent"></i>
+          <span>العودة لشاشة العرض</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="mobileThemeToggleBtn" type="button" title="تغيير المظهر" class="p-1.5 rounded-lg glass-panel transition">
+            <span id="mobileThemeIconSlot" class="inline-flex items-center"><i data-lucide="sun" class="w-3.5 h-3.5"></i></span>
+          </button>
+          <span class="text-xs font-extrabold theme-accent theme-accent-box px-2.5 py-1 rounded-full">2026</span>
+        </div>
+      </div>
+
+      <!-- Mobile Card -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-7">
+        <!-- Form State -->
+        <div id="mobileFormContainer">
+          <div class="text-center mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 mx-auto mb-3 shadow-lg shadow-amber-500/25">
+              <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M12 3v18M7 9h10" />
+              </svg>
+            </div>
+            <h1 class="text-2xl font-black mb-1">أهلاً بيك في وسط عيلتك</h1>
+            <p class="theme-accent font-extrabold text-base mb-4">كنيسة الجيزة الإنجيلية</p>
+            <div class="rounded-2xl theme-accent-box p-3.5">
+              <p class="text-sm sm:text-base font-bold leading-relaxed">
+                اكتب حاجة أو أكتر تحب تشكر ربنا عليها حصلت معاك خلال 2026
+              </p>
+            </div>
+          </div>
+
+          <form id="gratitudeForm" class="space-y-4">
+            <!-- Dynamic List of Gratitude Items -->
+            <div id="gratitudeInputsList" class="space-y-3">
+              <!-- Initial input injected by JS -->
+            </div>
+
+            <button id="addAnotherItemBtn" type="button" class="w-full py-2.5 px-4 rounded-xl theme-dashed-btn text-sm font-bold transition inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>إضافة سبب شكر آخر</span>
+            </button>
+
+            <div>
+              <label for="guestNameInput" class="block text-xs font-bold theme-secondary mb-1.5">اسمك (اختياري)</label>
+              <input id="guestNameInput" type="text" maxlength="40" autocomplete="given-name" placeholder="مثال: مريم، يوسف، أو اتركه فارغاً للمشاركة بدون اسم" class="theme-input w-full px-4 py-3 rounded-xl transition" />
+            </div>
+
+            <div id="formErrorMsg" class="hidden text-xs font-bold theme-danger-box rounded-xl px-3.5 py-2.5"></div>
+
+            <button id="submitGratitudeBtn" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-l from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-base shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>إرسال للشاشة الآن</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Thank You State -->
+        <div id="mobileSuccessContainer" class="hidden text-center py-6 space-y-4">
+          <div class="w-16 h-16 rounded-full theme-success-text flex items-center justify-center mx-auto" style="background: var(--bg-success-soft); border: 1.5px solid currentColor;">
+            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+          </div>
+          <h2 class="text-2xl font-black">شكراً لمشاركتك!</h2>
+          <p class="text-sm theme-secondary leading-relaxed">
+            رسالتك وصلت وظهرت على الشاشة تلقائياً قدام كل العيلة. سنة جديدة مباركة ومليانة شكر!
+          </p>
+          <div class="pt-2 flex flex-col gap-2.5">
+            <button id="sendMoreBtn" type="button" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition">
+              اكتب سبب شكر آخر
+            </button>
+            <button id="viewWallAfterSubmitBtn" type="button" class="w-full py-2.5 rounded-xl theme-subtle-btn font-bold text-xs transition">
+              مشاهدة حائط الشكر
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: PHONE SIMULATOR (TEST SCANNING RIGHT ON SCREEN)
+       ========================================================= -->
+  <div id="simulatorModal" class="fixed inset-0 z-50 hidden items-center justify-center theme-modal-backdrop backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 relative max-h-[90vh] overflow-y-auto">
+      <button id="closeSimulatorBtn" type="button" class="absolute top-4 left-4 p-2 rounded-full theme-subtle-btn transition" aria-label="إغلاق">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2 theme-accent text-xs font-extrabold mb-2">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
+        <span>محاكاة شاشة الموبايل بعد مسح الـ QR</span>
+      </div>
+
+      <h3 class="text-xl font-black mb-0.5">أهلاً بيك في وسط عيلتك</h3>
+      <p class="theme-accent font-extrabold text-sm mb-3">كنيسة الجيزة الإنجيلية</p>
+      <p class="text-sm font-semibold theme-accent-box rounded-xl p-3 mb-4">
+        اكتب حاجة أو أكتر تحب تشكر ربنا عليها حصلت معاك خلال 2026
+      </p>
+
+      <form id="simForm" class="space-y-3">
+        <div id="simInputsList" class="space-y-2.5"></div>
+        <button id="simAddAnotherBtn" type="button" class="w-full py-2 rounded-xl theme-dashed-btn text-xs font-bold transition">
+          + إضافة حاجة تانية تشكر ربنا عليها
+        </button>
+        <input id="simNameInput" type="text" maxlength="40" placeholder="الاسم (اختياري)" class="theme-input w-full px-3.5 py-2.5 rounded-xl" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-lg transition">
+          إرسال — وشوفها تظهر تلقائياً على الحائط!
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: LIVE MULTI-PHONE SYNC SETUP (FIREBASE REST)
+       ========================================================= -->
+  <div id="setupModal" class="fixed inset-0 z-50 hidden items-center justify-center theme-modal-backdrop backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 relative max-h-[90vh] overflow-y-auto">
+      <button id="closeSetupBtn" type="button" class="absolute top-4 left-4 p-2 rounded-full theme-subtle-btn transition" aria-label="إغلاق">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2 theme-accent font-extrabold text-lg mb-2">
+        <i data-lucide="wifi" class="w-5 h-5"></i>
+        <span>تشغيل التحديث المباشر على iOS و Android</span>
+      </div>
+
+      <p class="text-xs sm:text-sm theme-secondary leading-relaxed mb-4">
+        عشان أي شخص في الكنيسة يمسح الـ QR Code بكاميرا iOS أو Android وتفتح له الصفحة فوراً وتظهر إجابته على شاشة العرض بدون Refresh:
+      </p>
+
+      <ol class="text-xs sm:text-sm space-y-2.5 mb-5 list-decimal list-inside theme-code-box rounded-2xl p-4 leading-relaxed">
+        <li>ارفع ملف <code>index.html</code> مجاناً على <strong>Netlify Drop</strong> (app.netlify.com/drop) أو <strong>GitHub Pages</strong> — <strong>لا تعتمد على Google Sites</strong> لأن Google Sites يضع الكود داخل iframe مغلق يمنع الموبايل من فتح صفحة المشاركة.</li>
+        <li>أنشئ قاعدة بيانات مجانية على <strong>Firebase Realtime Database</strong> (بصلاحية قراءة وكتابة عامة / Test Mode) والصق رابطها أدناه:</li>
+      </ol>
+
+      <form id="setupForm" class="space-y-4">
+        <div>
+          <label for="hostedUrlInput" class="block text-xs font-bold theme-secondary mb-1.5">رابط الصفحة العام بعد الرفع (يُكتشف تلقائياً على Netlify / GitHub Pages)</label>
+          <input id="hostedUrlInput" type="url" dir="ltr" placeholder="https://giza-church-2026.netlify.app/" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-left" />
+        </div>
+
+        <div>
+          <label for="firebaseUrlInput" class="block text-xs font-bold theme-secondary mb-1.5">رابط Firebase Realtime Database (للمزامنة الفورية بين الموبايلات والشاشة)</label>
+          <input id="firebaseUrlInput" type="url" dir="ltr" placeholder="https://my-project-default-rtdb.firebaseio.com" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-left" />
+          <p class="text-[11px] theme-muted mt-1">الـ QR Code هيتحدث تلقائياً ويحمل رابط قاعدة البيانات، فالمستخدم مش هيحتاج يكتب أي إعدادات.</p>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition">
+            حفظ وتحديث الـ QR Code
+          </button>
+          <button id="resetSyncBtn" type="button" class="py-2.5 px-4 rounded-xl theme-subtle-btn text-xs font-bold transition">
+            الوضع التجريبي
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // OPTIONAL PRE-CONFIG: Fill these in once before uploading to Netlify/GitHub
+      // so every screen opens pre-connected with zero manual setup!
+      // =========================================================================
+      const DEFAULT_CONFIG = {
+        hostedUrl: '',   // e.g. 'https://giza-church-2026.netlify.app/' (auto-detected if left empty on Netlify/GitHub)
+        firebaseUrl: ''  // e.g. 'https://your-project-default-rtdb.firebaseio.com'
+      };
+      // Set to 'submit' ONLY if you create a dedicated mobile-only submit page
+      const DEFAULT_MODE = 'display';
+
+      // --- Constants & Storage Keys ---
+      const STORAGE_KEY_ITEMS = 'giza_church_2026_items_v1';
+      const STORAGE_KEY_CONFIG = 'giza_church_2026_config_v1';
+      const STORAGE_KEY_THEME = 'giza_church_2026_theme_v1';
+      const CHANNEL_NAME = 'giza_church_2026_live_channel';
+      const POLL_INTERVAL_MS = 2500;
+
+      const SAMPLE_ITEMS = [
+        {
+          id: 'sample-1',
+          text: 'بشكر ربنا على نعمة الصحة والستر ليا ولكل أسرتي طول سنة 2026، وعلى سلامه في أصعب الأوقات.',
+          author: 'مينا',
+          createdAt: Date.now() - 1000 * 60 * 14,
+          isSample: true
+        },
+        {
+          id: 'sample-2',
+          text: 'الحمد والشكر لربنا على باب الشغل الجديد اللي فتحهولي بعد انتظار طويل، دايماً أوقاته مثالية.',
+          author: 'مارينا',
+          createdAt: Date.now() - 1000 * 60 * 9,
+          isSample: true
+        },
+        {
+          id: 'sample-3',
+          text: 'بشكر ربنا على وسط عيلتي في كنيسة الجيزة الإنجيلية وعلى المحبة والخدمة اللي شجعتني السنة دي.',
+          author: 'مشارك من العائلة',
+          createdAt: Date.now() - 1000 * 60 * 5,
+          isSample: true
+        },
+        {
+          id: 'sample-4',
+          text: 'أشكر الله على تخرجي بنجاح وعلى كل شخص ربنا بعته يسندني خلال 2026.',
+          author: 'يوسف',
+          createdAt: Date.now() - 1000 * 60 * 2,
+          isSample: true
+        }
+      ];
+
+      // --- Safe Storage Helpers ---
+      function safeGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // Ignore storage restrictions in sandboxed environments
+        }
+      }
+
+      // --- App State ---
+      const state = {
+        mode: DEFAULT_MODE, // 'display' | 'submit'
+        items: [],
+        knownIds: new Set(),
+        config: {
+          hostedUrl: DEFAULT_CONFIG.hostedUrl,
+          firebaseUrl: DEFAULT_CONFIG.firebaseUrl
+        },
+        autoScroll: false,
+        autoScrollTimer: null,
+        pollTimer: null,
+        lightTheme: false
+      };
+
+      // BroadcastChannel for instant multi-tab updates on same browser
+      let bc = null;
+      try {
+        if ('BroadcastChannel' in window) {
+          bc = new BroadcastChannel(CHANNEL_NAME);
+        }
+      } catch (e) {
+        bc = null;
+      }
+
+      // --- DOM References ---
+      const els = {
+        displayView: document.getElementById('displayView'),
+        submitView: document.getElementById('submitView'),
+        qrcodeContainer: document.getElementById('qrcodeContainer'),
+        qrWarningBanner: document.getElementById('qrWarningBanner'),
+        qrWarningText: document.getElementById('qrWarningText'),
+        qrWarningFixBtn: document.getElementById('qrWarningFixBtn'),
+        wallContainer: document.getElementById('wallContainer'),
+        emptyWallState: document.getElementById('emptyWallState'),
+        totalCountBadge: document.getElementById('totalCountBadge'),
+        syncStatusText: document.getElementById('syncStatusText'),
+        lastUpdatedLabel: document.getElementById('lastUpdatedLabel'),
+        qrModeHint: document.getElementById('qrModeHint'),
+        clearSamplesBtn: document.getElementById('clearSamplesBtn'),
+        syncErrorBanner: document.getElementById('syncErrorBanner'),
+        syncErrorText: document.getElementById('syncErrorText'),
+        retrySyncBtn: document.getElementById('retrySyncBtn'),
+        openSimulatorBtn: document.getElementById('openSimulatorBtn'),
+        addQuickNoteBtn: document.getElementById('addQuickNoteBtn'),
+        openSetupBtn: document.getElementById('openSetupBtn'),
+        toggleScrollBtn: document.getElementById('toggleScrollBtn'),
+        scrollIconSlot: document.getElementById('scrollIconSlot'),
+        exportBtn: document.getElementById('exportBtn'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIconSlot: document.getElementById('themeIconSlot'),
+        mobileThemeToggleBtn: document.getElementById('mobileThemeToggleBtn'),
+        mobileThemeIconSlot: document.getElementById('mobileThemeIconSlot'),
+        fullscreenBtn: document.getElementById('fullscreenBtn'),
+        switchToSubmitBtn: document.getElementById('switchToSubmitBtn'),
+        copyShareLinkBtn: document.getElementById('copyShareLinkBtn'),
+        backToDisplayBtn: document.getElementById('backToDisplayBtn'),
+        gratitudeForm: document.getElementById('gratitudeForm'),
+        gratitudeInputsList: document.getElementById('gratitudeInputsList'),
+        addAnotherItemBtn: document.getElementById('addAnotherItemBtn'),
+        guestNameInput: document.getElementById('guestNameInput'),
+        formErrorMsg: document.getElementById('formErrorMsg'),
+        submitGratitudeBtn: document.getElementById('submitGratitudeBtn'),
+        mobileFormContainer: document.getElementById('mobileFormContainer'),
+        mobileSuccessContainer: document.getElementById('mobileSuccessContainer'),
+        sendMoreBtn: document.getElementById('sendMoreBtn'),
+        viewWallAfterSubmitBtn: document.getElementById('viewWallAfterSubmitBtn'),
+        simulatorModal: document.getElementById('simulatorModal'),
+        closeSimulatorBtn: document.getElementById('closeSimulatorBtn'),
+        simForm: document.getElementById('simForm'),
+        simInputsList: document.getElementById('simInputsList'),
+        simAddAnotherBtn: document.getElementById('simAddAnotherBtn'),
+        simNameInput: document.getElementById('simNameInput'),
+        setupModal: document.getElementById('setupModal'),
+        closeSetupBtn: document.getElementById('closeSetupBtn'),
+        setupForm: document.getElementById('setupForm'),
+        hostedUrlInput: document.getElementById('hostedUrlInput'),
+        firebaseUrlInput: document.getElementById('firebaseUrlInput'),
+        resetSyncBtn: document.getElementById('resetSyncBtn'),
+        toast: document.getElementById('toast'),
+        toastText: document.getElementById('toastText')
+      };
+
+      // --- Utility Functions ---
+      let toastTimeout = null;
+      function showToast(msg) {
+        els.toastText.textContent = msg;
+        els.toast.classList.remove('hidden');
+        els.toast.classList.add('flex');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          els.toast.classList.add('hidden');
+          els.toast.classList.remove('flex');
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function normalizeFirebaseUrl(url) {
+        if (!url) return '';
+        const clean = url.trim().replace(/\/+$/, '');
+        if (!/^https:\/\//i.test(clean)) return '';
+        return clean;
+      }
+
+      function formatRelativeTime(ts) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 45) return 'الآن';
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `منذ ${diffMin} د`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `منذ ${diffHr} س`;
+        return new Date(ts).toLocaleDateString('ar-EG');
+      }
+
+      // Detect if running inside a Google Sites embed iframe or local file
+      function detectHostEnvironment() {
+        const href = window.location.href || '';
+        const host = window.location.hostname || '';
+        const isGoogleEmbed = /googleusercontent\.com$/i.test(host) || href.startsWith('about:');
+        const isLocalFile = window.location.protocol === 'file:';
+        const isLocalhost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(host);
+        let inIframe = false;
+        try {
+          inIframe = window.self !== window.top;
+        } catch (e) {
+          inIframe = true;
+        }
+        return { isGoogleEmbed, isLocalFile, isLocalhost, inIframe };
+      }
+
+      function getBaseShareUrl() {
+        if (state.config.hostedUrl && /^https?:\/\//i.test(state.config.hostedUrl.trim())) {
+          return state.config.hostedUrl.trim().split('#')[0].split('?')[0];
+        }
+        const env = detectHostEnvironment();
+        if (!env.isGoogleEmbed && !env.isLocalFile) {
+          const loc = window.location.href.split('#')[0].split('?')[0];
+          if (/^https?:\/\//i.test(loc)) {
+            return loc;
+          }
+        }
+        return '';
+      }
+
+      function buildSubmitUrl() {
+        const base = getBaseShareUrl();
+        if (!base) return '';
+        const params = new URLSearchParams();
+        params.set('mode', 'submit');
+        const fb = normalizeFirebaseUrl(state.config.firebaseUrl);
+        if (fb) {
+          params.set('db', fb);
+        }
+        return `${base}?${params.toString()}`;
+      }
+
+      // Lightweight self-contained ISO/IEC 18004 QR Code (Byte mode, ECC-L, Versions 1-10) SVG generator
+      // Uses a full 4-module quiet zone per QR spec for reliable scanning on iOS & Android cameras.
+      const MiniQR = (function () {
+        const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+        for (let i = 0, x = 1; i < 255; i++) {
+          EXP[i] = x; LOG[x] = i;
+          x = (x << 1) ^ (x & 128 ? 0x11d : 0);
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+        function gfMul(a, b) { return a && b ? EXP[LOG[a] + LOG[b]] : 0; }
+        function rsPoly(deg) {
+          let p = [1];
+          for (let i = 0; i < deg; i++) {
+            const q = new Array(p.length + 1).fill(0);
+            for (let j = 0; j < p.length; j++) {
+              q[j] ^= p[j];
+              q[j + 1] ^= gfMul(p[j], EXP[i]);
+            }
+            p = q;
+          }
+          return p;
+        }
+        function rsEncode(data, ecLen) {
+          const gen = rsPoly(ecLen);
+          const rem = new Uint8Array(ecLen);
+          for (let i = 0; i < data.length; i++) {
+            const factor = data[i] ^ rem[0];
+            rem.copyWithin(0, 1);
+            rem[ecLen - 1] = 0;
+            for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+          }
+          return rem;
+        }
+
+        const VERSIONS = [
+          null,
+          [1, 26, 7, 1, 19, 0, 0, []],
+          [2, 44, 10, 1, 34, 0, 0, [6, 18]],
+          [3, 70, 15, 1, 55, 0, 0, [6, 22]],
+          [4, 100, 20, 1, 80, 0, 0, [6, 26]],
+          [5, 134, 26, 1, 108, 0, 0, [6, 30]],
+          [6, 172, 18, 2, 68, 0, 0, [6, 34]],
+          [7, 196, 20, 2, 78, 0, 0, [6, 22, 38]],
+          [8, 242, 24, 2, 97, 0, 0, [6, 24, 42]],
+          [9, 292, 30, 2, 116, 0, 0, [6, 26, 46]],
+          [10, 346, 18, 2, 68, 2, 69, [6, 28, 50]]
+        ];
+
+        function encode(text) {
+          const bytes = new TextEncoder().encode(text);
+          let vInfo = null;
+          for (let v = 1; v <= 10; v++) {
+            const info = VERSIONS[v];
+            const dataCap = info[3] * info[4] + info[5] * info[6];
+            const headerBits = 4 + (v < 10 ? 8 : 16);
+            if (Math.ceil((headerBits + bytes.length * 8) / 8) <= dataCap) {
+              vInfo = info;
+              break;
+            }
+          }
+          if (!vInfo) vInfo = VERSIONS[10];
+          const [ver, , ecPerBlock, b1, d1, b2, d2, align] = vInfo;
+          const dataCap = b1 * d1 + b2 * d2;
+
+          const bits = [];
+          const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+          pushBits(4, 4);
+          pushBits(bytes.length, ver < 10 ? 8 : 16);
+          for (const b of bytes) pushBits(b, 8);
+          for (let i = 0; i < 4 && bits.length < dataCap * 8; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          const dataCW = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            dataCW.push(b);
+          }
+          const pads = [0xec, 0x11];
+          for (let i = 0; dataCW.length < dataCap; i++) dataCW.push(pads[i & 1]);
+
+          const dataBlocks = [], ecBlocks = [];
+          let offset = 0;
+          for (let i = 0; i < b1; i++) {
+            const blk = dataCW.slice(offset, offset + d1); offset += d1;
+            dataBlocks.push(blk); ecBlocks.push(rsEncode(blk, ecPerBlock));
+          }
+          for (let i = 0; i < b2; i++) {
+            const blk = dataCW.slice(offset, offset + d2); offset += d2;
+            dataBlocks.push(blk); ecBlocks.push(rsEncode(blk, ecPerBlock));
+          }
+          const allCW = [];
+          const maxData = Math.max(d1, d2);
+          for (let i = 0; i < maxData; i++) {
+            for (const blk of dataBlocks) if (i < blk.length) allCW.push(blk[i]);
+          }
+          for (let i = 0; i < ecPerBlock; i++) {
+            for (const blk of ecBlocks) allCW.push(blk[i]);
+          }
+
+          const size = ver * 4 + 17;
+          const mod = Array.from({ length: size }, () => new Uint8Array(size));
+          const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+          const setFunc = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = v ? 1 : 0; isFunc[r][c] = 1; } };
+
+          const drawFinder = (r0, c0) => {
+            for (let dr = -1; dr <= 7; dr++) {
+              for (let dc = -1; dc <= 7; dc++) {
+                const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                const center = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                setFunc(r0 + dr, c0 + dc, inside && (border || center));
+              }
+            }
+          };
+          drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+
+          for (let i = 8; i < size - 8; i++) {
+            setFunc(6, i, i % 2 === 0);
+            setFunc(i, 6, i % 2 === 0);
+          }
+
+          for (const r of align) {
+            for (const c of align) {
+              if ((r === 6 && c === 6) || (r === 6 && c === size - 7) || (r === size - 7 && c === 6)) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+                }
+              }
+            }
+          }
+
+          for (let i = 0; i < 9; i++) { setFunc(8, i, 0); setFunc(i, 8, 0); }
+          for (let i = 0; i < 8; i++) { setFunc(8, size - 1 - i, 0); setFunc(size - 1 - i, 8, 0); }
+          setFunc(size - 8, 8, 1);
+
+          if (ver >= 7) {
+            let rem = ver;
+            for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
+            const vBits = (ver << 12) | rem;
+            for (let i = 0; i < 18; i++) {
+              const bit = (vBits >> i) & 1;
+              const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+              setFunc(a, b, bit); setFunc(b, a, bit);
+            }
+          }
+
+          let bitIdx = 0;
+          const totalBits = allCW.length * 8;
+          for (let right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (let vert = 0; vert < size; vert++) {
+              for (let j = 0; j < 2; j++) {
+                const c = right - j;
+                const upward = ((right + 1) & 2) === 0;
+                const r = upward ? size - 1 - vert : vert;
+                if (!isFunc[r][c]) {
+                  let bit = 0;
+                  if (bitIdx < totalBits) {
+                    bit = (allCW[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                    bitIdx++;
+                  }
+                  mod[r][c] = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
+                }
+              }
+            }
+          }
+
+          const fmt = 0x77c4;
+          for (let i = 0; i <= 5; i++) setFunc(8, i, (fmt >> (14 - i)) & 1);
+          setFunc(8, 7, (fmt >> 8) & 1);
+          setFunc(8, 8, (fmt >> 7) & 1);
+          setFunc(7, 8, (fmt >> 6) & 1);
+          for (let i = 9; i < 15; i++) setFunc(14 - i, 8, (fmt >> (14 - i)) & 1);
+          for (let i = 0; i < 8; i++) setFunc(8, size - 1 - i, (fmt >> i) & 1);
+          for (let i = 0; i < 7; i++) setFunc(size - 7 + i, 8, (fmt >> (14 - i)) & 1);
+
+          return { size, mod };
+        }
+
+        function toSvg(text, px = 220) {
+          const { size, mod } = encode(text);
+          const quiet = 4; // Full 4-module quiet zone for fast iOS/Android scanning
+          const total = size + quiet * 2;
+          let d = '';
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (mod[r][c]) d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+            }
+          }
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${px}" height="${px}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="#000000"/></svg>`;
+        }
+
+        return { toSvg };
+      })();
+
+      function renderQRCode() {
+        const env = detectHostEnvironment();
+        const targetUrl = buildSubmitUrl();
+        els.qrcodeContainer.innerHTML = '';
+
+        // Show clear operator warning if page has no public mobile-reachable URL
+        let warningMsg = '';
+        if (!targetUrl) {
+          if (env.isGoogleEmbed) {
+            warningMsg = 'الصفحة مفتوحة داخل Google Sites Embed، وهو يضع الكود في إطار مغلق لا يمكن للموبايل فتحه. ارفع الملف على Netlify Drop أو GitHub Pages أو أدخل الرابط العام في الإعدادات.';
+          } else if (env.isLocalFile) {
+            warningMsg = 'الملف مفتوح محلياً من جهازك (file://) ولن يفتح على الموبايلات. ارفعه على Netlify Drop أو GitHub Pages ليصبح له رابط عام يعمل على iOS و Android.';
+          }
+        } else if (env.isLocalhost && !state.config.hostedUrl) {
+          warningMsg = 'الرابط الحالي هو localhost (على جهازك فقط). للمسح من موبايلات الحاضرين، ارفع الملف على Netlify Drop أو GitHub Pages.';
+        } else if (/sites\.google\.com/i.test(targetUrl)) {
+          warningMsg = 'تنبيه: روابط Google Sites لا تمرّر باراميتر (?mode=submit) لصفحة المشاركة. يُنصح برفع الملف على Netlify Drop أو GitHub Pages ليعمل المسح مباشرة.';
+        }
+
+        if (warningMsg) {
+          els.qrWarningText.textContent = warningMsg;
+          els.qrWarningBanner.classList.remove('hidden');
+        } else {
+          els.qrWarningBanner.classList.add('hidden');
+        }
+
+        // Render crisp high-contrast QR code (fallback safely if QRCode.js overflows on long URLs)
+        const qrContent = targetUrl || 'https://app.netlify.com/drop';
+        let rendered = false;
+        if (typeof QRCode !== 'undefined') {
+          try {
+            new QRCode(els.qrcodeContainer, {
+              text: qrContent,
+              width: 220,
+              height: 220,
+              colorDark: '#000000',
+              colorLight: '#ffffff',
+              correctLevel: qrContent.length > 120 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M
+            });
+            rendered = true;
+          } catch (err) {
+            els.qrcodeContainer.innerHTML = '';
+            rendered = false;
+          }
+        }
+        if (!rendered) {
+          els.qrcodeContainer.innerHTML = MiniQR.toSvg(qrContent, 220);
+        }
+
+        if (state.config.firebaseUrl) {
+          els.qrModeHint.textContent = 'متصل بقاعدة البيانات المباشرة — أي شخص يمسح الكود من iOS أو Android هتظهر إجابته هنا فوراً.';
+          els.syncStatusText.textContent = 'متصل مباشر (Firebase)';
+        } else {
+          els.qrModeHint.textContent = 'وضع العرض التجريبي (للتجربة الفورية). اضغط «ربط الشاشة بالموبايلات» لتفعيل المزامنة عبر الإنترنت.';
+          els.syncStatusText.textContent = 'تحديث تلقائي مباشر';
+        }
+      }
+
+      // --- Parse URL Route & Embedded DB Config (supports both ?query and #hash) ---
+      function parseRouteFromUrl() {
+        const searchParams = new URLSearchParams(window.location.search);
+        const hash = window.location.hash || '';
+
+        let dbParam = searchParams.get('db') || '';
+        if (!dbParam && hash.includes('db=')) {
+          const match = hash.match(/db=([^&]+)/);
+          if (match) dbParam = decodeURIComponent(match[1]);
+        }
+
+        if (dbParam) {
+          const validDb = normalizeFirebaseUrl(dbParam);
+          if (validDb) {
+            state.config.firebaseUrl = validDb;
+            safeSet(STORAGE_KEY_CONFIG, state.config);
+          }
+        }
+
+        const isSubmit =
+          DEFAULT_MODE === 'submit' ||
+          searchParams.get('mode') === 'submit' ||
+          hash.startsWith('#submit');
+        state.mode = isSubmit ? 'submit' : 'display';
+      }
+
+      function applyViewMode() {
+        if (state.mode === 'submit') {
+          els.displayView.classList.add('hidden');
+          els.submitView.classList.remove('hidden');
+          els.mobileFormContainer.classList.remove('hidden');
+          els.mobileSuccessContainer.classList.add('hidden');
+          resetDynamicInputs(els.gratitudeInputsList, 1);
+          stopPolling();
+        } else {
+          els.submitView.classList.add('hidden');
+          els.displayView.classList.remove('hidden');
+          renderQRCode();
+          renderWall();
+          startPollingIfConfigured();
+        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      // --- Dynamic Multi-Item Inputs ("حاجة أو أكتر") ---
+      function createGratitudeRow(container, index) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative group';
+        wrapper.innerHTML = `
+          <textarea rows="2" maxlength="260" required placeholder="${index === 0 ? 'مثال: بشكر ربنا على...' : 'سبب شكر آخر في 2026...'}" class="gratitude-entry theme-input w-full px-4 py-3 rounded-xl leading-relaxed resize-none transition"></textarea>
+          ${index > 0 ? '<button type="button" class="remove-row-btn absolute top-2 left-2 w-7 h-7 rounded-full theme-danger-btn flex items-center justify-center text-sm font-bold transition" title="حذف">×</button>' : ''}
+        `;
+        const removeBtn = wrapper.querySelector('.remove-row-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', () => wrapper.remove());
+        }
+        container.appendChild(wrapper);
+      }
+
+      function resetDynamicInputs(container, count) {
+        container.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          createGratitudeRow(container, i);
+        }
+      }
+
+      // --- Render Live Wall ---
+      function renderWall(newlyAddedIds = new Set()) {
+        const items = [...state.items].sort((a, b) => b.createdAt - a.createdAt);
+        els.totalCountBadge.textContent = String(items.length);
+
+        const hasSamples = items.some((it) => it.isSample);
+        els.clearSamplesBtn.classList.toggle('hidden', !hasSamples);
+
+        if (items.length === 0) {
+          els.wallContainer.innerHTML = '';
+          els.emptyWallState.classList.remove('hidden');
+          return;
+        }
+        els.emptyWallState.classList.add('hidden');
+
+        els.wallContainer.innerHTML = items.map((item) => {
+          const isNew = newlyAddedIds.has(item.id);
+          const authorLabel = item.author && item.author.trim() ? item.author.trim() : 'مشارك من العائلة';
+          return `
+            <article data-id="${escapeHtml(item.id)}" class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-4 relative group transition hover:border-amber-500/50 ${isNew ? 'card-new' : ''}">
+              <div class="flex items-start justify-between gap-2">
+                <span class="theme-accent text-2xl leading-none font-serif select-none opacity-80">“</span>
+                <div class="flex items-center gap-1.5">
+                  ${item.isSample ? '<span class="text-[10px] px-2 py-0.5 rounded-full theme-badge-sample font-semibold">مثال تجريبي</span>' : ''}
+                  <button type="button" data-delete-id="${escapeHtml(item.id)}" title="إخفاء المشاركة" class="delete-card-btn opacity-0 group-hover:opacity-100 focus:opacity-100 p-1.5 rounded-lg theme-danger-btn transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-base sm:text-lg font-semibold leading-relaxed break-words">
+                ${escapeHtml(item.text)}
+              </p>
+
+              <div class="flex items-center justify-between text-xs theme-muted pt-2.5 theme-divider">
+                <span class="font-extrabold theme-accent inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  ${escapeHtml(authorLabel)}
+                </span>
+                <span>${formatRelativeTime(item.createdAt)}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        els.wallContainer.querySelectorAll('.delete-card-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-id');
+            deleteItem(id);
+          });
+        });
+
+        els.lastUpdatedLabel.textContent = `آخر تحديث: ${new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+      }
+
+      function celebrateNewEntry() {
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 36,
+            spread: 60,
+            origin: { y: 0.7 },
+            colors: ['#fbbf24', '#f59e0b', '#fef3c7', '#38bdf8']
+          });
+        }
+      }
+
+      // --- Data Persistence & Live Sync (Firebase REST + BroadcastChannel + LocalStorage) ---
+      async function saveNewEntries(texts, author) {
+        const cleanAuthor = (author || '').trim() || 'مشارك من العائلة';
+        const createdEntries = [];
+        let remoteFailed = false;
+
+        for (const text of texts) {
+          const entry = {
+            id: 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            text: text.trim(),
+            author: cleanAuthor,
+            createdAt: Date.now(),
+            isSample: false
+          };
+
+          const fb = normalizeFirebaseUrl(state.config.firebaseUrl);
+          if (fb) {
+            try {
+              const res = await fetch(`${fb}/gratitude2026.json`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  text: entry.text,
+                  author: entry.author,
+                  createdAt: entry.createdAt
+                })
+              });
+              if (res.ok) {
+                const data = await res.json();
+                if (data && data.name) {
+                  entry.id = data.name;
+                }
+              } else {
+                remoteFailed = true;
+              }
+            } catch (err) {
+              remoteFailed = true;
+            }
+          }
+
+          createdEntries.push(entry);
+        }
+
+        if (remoteFailed) {
+          showToast('تم الحفظ محلياً (تعذر الوصول لقاعدة البيانات — تأكد من إعدادات Firebase)');
+        }
+
+        const newIdSet = new Set();
+        createdEntries.forEach((e) => {
+          state.items.unshift(e);
+          state.knownIds.add(e.id);
+          newIdSet.add(e.id);
+        });
+
+        safeSet(STORAGE_KEY_ITEMS, state.items);
+
+        if (bc) {
+          try {
+            bc.postMessage({ type: 'NEW_ENTRIES', entries: createdEntries });
+          } catch (e) {}
+        }
+
+        if (state.mode === 'display') {
+          renderWall(newIdSet);
+          celebrateNewEntry();
+        }
+
+        return { createdEntries, remoteFailed };
+      }
+
+      async function deleteItem(id) {
+        state.items = state.items.filter((it) => it.id !== id);
+        safeSet(STORAGE_KEY_ITEMS, state.items);
+        renderWall();
+
+        const fb = normalizeFirebaseUrl(state.config.firebaseUrl);
+        if (fb && !id.startsWith('sample-') && !id.startsWith('local-')) {
+          try {
+            await fetch(`${fb}/gratitude2026/${encodeURIComponent(id)}.json`, {
+              method: 'DELETE'
+            });
+          } catch (e) {}
+        }
+
+        if (bc) {
+          try {
+            bc.postMessage({ type: 'DELETE_ENTRY', id });
+          } catch (e) {}
+        }
+        showToast('تم حذف المشاركة من الشاشة');
+      }
+
+      async function pollFirebaseOnce() {
+        const fb = normalizeFirebaseUrl(state.config.firebaseUrl);
+        if (!fb) return;
+
+        try {
+          const res = await fetch(`${fb}/gratitude2026.json`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+
+          els.syncErrorBanner.classList.add('hidden');
+
+          const remoteItems = [];
+          if (data && typeof data === 'object') {
+            Object.entries(data).forEach(([key, val]) => {
+              if (val && typeof val.text === 'string') {
+                remoteItems.push({
+                  id: key,
+                  text: val.text,
+                  author: val.author || 'مشارك من العائلة',
+                  createdAt: Number(val.createdAt) || Date.now(),
+                  isSample: false
+                });
+              }
+            });
+          }
+
+          const newlyArrived = new Set();
+          remoteItems.forEach((item) => {
+            if (!state.knownIds.has(item.id)) {
+              newlyArrived.add(item.id);
+              state.knownIds.add(item.id);
+            }
+          });
+
+          const currentSamples = state.items.filter((i) => i.isSample);
+          state.items = remoteItems.length > 0 ? remoteItems : currentSamples;
+          safeSet(STORAGE_KEY_ITEMS, state.items);
+
+          if (newlyArrived.size > 0 || els.wallContainer.children.length !== state.items.length) {
+            renderWall(newlyArrived);
+            if (newlyArrived.size > 0) celebrateNewEntry();
+          } else {
+            els.lastUpdatedLabel.textContent = `آخر تحديث: ${new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+          }
+        } catch (err) {
+          els.syncErrorText.textContent = 'تعذر الاتصال بقاعدة البيانات (تأكد من تفعيل Test Mode في Firebase).';
+          els.syncErrorBanner.classList.remove('hidden');
+        }
+      }
+
+      function startPollingIfConfigured() {
+        stopPolling();
+        if (normalizeFirebaseUrl(state.config.firebaseUrl)) {
+          pollFirebaseOnce();
+          state.pollTimer = setInterval(pollFirebaseOnce, POLL_INTERVAL_MS);
+        }
+      }
+
+      function stopPolling() {
+        if (state.pollTimer) {
+          clearInterval(state.pollTimer);
+          state.pollTimer = null;
+        }
+      }
+
+      // Cross-tab sync via BroadcastChannel + localStorage event fallback (iOS Safari)
+      if (bc) {
+        bc.onmessage = (event) => {
+          const msg = event.data;
+          if (!msg) return;
+          if (msg.type === 'NEW_ENTRIES' && Array.isArray(msg.entries)) {
+            const added = new Set();
+            msg.entries.forEach((e) => {
+              if (!state.items.some((x) => x.id === e.id)) {
+                state.items.unshift(e);
+                state.knownIds.add(e.id);
+                added.add(e.id);
+              }
+            });
+            if (added.size > 0 && state.mode === 'display') {
+              renderWall(added);
+              celebrateNewEntry();
+            }
+          } else if (msg.type === 'DELETE_ENTRY' && msg.id) {
+            state.items = state.items.filter((x) => x.id !== msg.id);
+            if (state.mode === 'display') renderWall();
+          }
+        };
+      }
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === STORAGE_KEY_ITEMS && event.newValue && state.mode === 'display') {
+          try {
+            const updated = JSON.parse(event.newValue);
+            if (Array.isArray(updated)) {
+              const added = new Set();
+              updated.forEach((it) => {
+                if (!state.knownIds.has(it.id)) {
+                  state.knownIds.add(it.id);
+                  added.add(it.id);
+                }
+              });
+              state.items = updated;
+              renderWall(added);
+              if (added.size > 0) celebrateNewEntry();
+            }
+          } catch (e) {}
+        }
+      });
+
+      // --- Auto-Scroll for Large Screens ---
+      function toggleAutoScroll() {
+        state.autoScroll = !state.autoScroll;
+        if (state.autoScrollTimer) {
+          clearInterval(state.autoScrollTimer);
+          state.autoScrollTimer = null;
+        }
+
+        if (state.autoScroll) {
+          els.toggleScrollBtn.classList.add('theme-accent-btn');
+          els.scrollIconSlot.innerHTML = '<i data-lucide="pause" class="w-4 h-4 theme-accent"></i>';
+          state.autoScrollTimer = setInterval(() => {
+            const box = els.wallContainer;
+            if (box.scrollHeight <= box.clientHeight + 10) return;
+            if (box.scrollTop + box.clientHeight >= box.scrollHeight - 4) {
+              box.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              box.scrollTop += 1;
+            }
+          }, 35);
+          showToast('تم تشغيل التمرير التلقائي للشاشة');
+        } else {
+          els.toggleScrollBtn.classList.remove('theme-accent-btn');
+          els.scrollIconSlot.innerHTML = '<i data-lucide="play" class="w-4 h-4 theme-accent"></i>';
+          showToast('تم إيقاف التمرير التلقائي');
+        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      // --- Copy Clipboard with Fallback ---
+      function copyText(text) {
+        if (!text) {
+          showToast('أضف رابط الموقع العام أولاً من زر «ربط الشاشة بالموبايلات»');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('تم نسخ رابط المشاركة');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ رابط المشاركة');
+        } catch (e) {
+          showToast('انسخ الرابط من شريط العنوان');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // --- Modal Helpers ---
+      function openModal(modalEl) {
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+      }
+      function closeModal(modalEl) {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+      }
+
+      // --- Event Listeners ---
+      els.openSimulatorBtn.addEventListener('click', () => {
+        resetDynamicInputs(els.simInputsList, 1);
+        els.simNameInput.value = '';
+        openModal(els.simulatorModal);
+      });
+
+      els.addQuickNoteBtn.addEventListener('click', () => {
+        els.openSimulatorBtn.click();
+      });
+
+      els.closeSimulatorBtn.addEventListener('click', () => closeModal(els.simulatorModal));
+      els.simulatorModal.addEventListener('click', (e) => {
+        if (e.target === els.simulatorModal) closeModal(els.simulatorModal);
+      });
+
+      els.simAddAnotherBtn.addEventListener('click', () => {
+        const count = els.simInputsList.querySelectorAll('.gratitude-entry').length;
+        if (count >= 5) {
+          showToast('يمكنك إضافة حتى 5 أسباب شكر في المرة الواحدة');
+          return;
+        }
+        createGratitudeRow(els.simInputsList, count);
+      });
+
+      els.simForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const texts = Array.from(els.simInputsList.querySelectorAll('.gratitude-entry'))
+          .map((el) => el.value.trim())
+          .filter(Boolean);
+        if (texts.length === 0) return;
+
+        await saveNewEntries(texts, els.simNameInput.value);
+        closeModal(els.simulatorModal);
+        showToast(texts.length > 1 ? `تمت إضافة ${texts.length} مشاركات شكر مباشرة!` : 'تمت إضافة مشاركتك مباشرة على الشاشة!');
+      });
+
+      // Mobile Submit Form
+      els.addAnotherItemBtn.addEventListener('click', () => {
+        const count = els.gratitudeInputsList.querySelectorAll('.gratitude-entry').length;
+        if (count >= 5) {
+          showToast('يمكنك إضافة حتى 5 أسباب شكر في المرة الواحدة');
+          return;
+        }
+        createGratitudeRow(els.gratitudeInputsList, count);
+      });
+
+      els.gratitudeForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const texts = Array.from(els.gratitudeInputsList.querySelectorAll('.gratitude-entry'))
+          .map((el) => el.value.trim())
+          .filter(Boolean);
+
+        if (texts.length === 0) {
+          els.formErrorMsg.textContent = 'من فضلك اكتب حاجة واحدة على الأقل تشكر ربنا عليها.';
+          els.formErrorMsg.classList.remove('hidden');
+          return;
+        }
+
+        els.formErrorMsg.classList.add('hidden');
+        els.submitGratitudeBtn.disabled = true;
+        els.submitGratitudeBtn.classList.add('opacity-60');
+
+        await saveNewEntries(texts, els.guestNameInput.value);
+
+        els.submitGratitudeBtn.disabled = false;
+        els.submitGratitudeBtn.classList.remove('opacity-60');
+        els.mobileFormContainer.classList.add('hidden');
+        els.mobileSuccessContainer.classList.remove('hidden');
+        celebrateNewEntry();
+      });
+
+      els.sendMoreBtn.addEventListener('click', () => {
+        resetDynamicInputs(els.gratitudeInputsList, 1);
+        els.mobileSuccessContainer.classList.add('hidden');
+        els.mobileFormContainer.classList.remove('hidden');
+      });
+
+      function goToDisplayView() {
+        state.mode = 'display';
+        try {
+          const cleanUrl = window.location.pathname;
+          window.history.replaceState({}, '', cleanUrl);
+        } catch (e) {
+          window.location.hash = '';
+        }
+        applyViewMode();
+      }
+
+      els.viewWallAfterSubmitBtn.addEventListener('click', goToDisplayView);
+      els.backToDisplayBtn.addEventListener('click', goToDisplayView);
+
+      els.switchToSubmitBtn.addEventListener('click', () => {
+        state.mode = 'submit';
+        applyViewMode();
+      });
+
+      els.copyShareLinkBtn.addEventListener('click', () => {
+        copyText(buildSubmitUrl());
+      });
+
+      // Setup Modal
+      function openSetupModal() {
+        els.hostedUrlInput.value = state.config.hostedUrl || '';
+        els.firebaseUrlInput.value = state.config.firebaseUrl || '';
+        openModal(els.setupModal);
+      }
+
+      els.openSetupBtn.addEventListener('click', openSetupModal);
+      els.qrWarningFixBtn.addEventListener('click', openSetupModal);
+      els.closeSetupBtn.addEventListener('click', () => closeModal(els.setupModal));
+      els.setupModal.addEventListener('click', (e) => {
+        if (e.target === els.setupModal) closeModal(els.setupModal);
+      });
+
+      els.setupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.config.hostedUrl = els.hostedUrlInput.value.trim();
+        state.config.firebaseUrl = normalizeFirebaseUrl(els.firebaseUrlInput.value);
+        safeSet(STORAGE_KEY_CONFIG, state.config);
+        closeModal(els.setupModal);
+        renderQRCode();
+        startPollingIfConfigured();
+        showToast('تم حفظ الإعدادات وتحديث الـ QR Code');
+      });
+
+      els.resetSyncBtn.addEventListener('click', () => {
+        state.config.firebaseUrl = '';
+        safeSet(STORAGE_KEY_CONFIG, state.config);
+        stopPolling();
+        els.syncErrorBanner.classList.add('hidden');
+        closeModal(els.setupModal);
+        renderQRCode();
+        showToast('تم الرجوع للوضع التجريبي المحلي');
+      });
+
+      els.retrySyncBtn.addEventListener('click', pollFirebaseOnce);
+
+      // Escape key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal(els.simulatorModal);
+          closeModal(els.setupModal);
+        }
+      });
+
+      // Clear Samples
+      els.clearSamplesBtn.addEventListener('click', () => {
+        state.items = state.items.filter((it) => !it.isSample);
+        safeSet(STORAGE_KEY_ITEMS, state.items);
+        renderWall();
+        showToast('تم مسح الأمثلة التجريبية');
+      });
+
+      // Export Responses as TXT
+      els.exportBtn.addEventListener('click', () => {
+        const lines = [
+          'كنيسة الجيزة الإنجيلية — مشاركات الشكر 2026',
+          '========================================',
+          ''
+        ];
+        state.items.forEach((it, idx) => {
+          lines.push(`${idx + 1}. ${it.text}`);
+          lines.push(`   — ${it.author || 'مشارك من العائلة'}`);
+          lines.push('');
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'giza-church-gratitude-2026.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل ملف المشاركات');
+      });
+
+      // Theme Toggle (fixes Lucide SVG replacement bug!)
+      function applyTheme() {
+        document.body.classList.toggle('light-theme', state.lightTheme);
+        const iconName = state.lightTheme ? 'moon' : 'sun';
+        if (els.themeIconSlot) {
+          els.themeIconSlot.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+        }
+        if (els.mobileThemeIconSlot) {
+          els.mobileThemeIconSlot.innerHTML = `<i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>`;
+        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function toggleTheme() {
+        state.lightTheme = !state.lightTheme;
+        safeSet(STORAGE_KEY_THEME, state.lightTheme);
+        applyTheme();
+      }
+
+      els.themeToggleBtn.addEventListener('click', toggleTheme);
+      els.mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+
+      // Fullscreen Toggle
+      els.fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      els.toggleScrollBtn.addEventListener('click', toggleAutoScroll);
+
+      window.addEventListener('hashchange', () => {
+        parseRouteFromUrl();
+        applyViewMode();
+      });
+
+      // --- Initialization ---
+      function init() {
+        const savedConfig = safeGet(STORAGE_KEY_CONFIG, null);
+        if (savedConfig) {
+          state.config = { ...state.config, ...savedConfig };
+        }
+
+        const savedTheme = safeGet(STORAGE_KEY_THEME, false);
+        state.lightTheme = Boolean(savedTheme);
+        applyTheme();
+
+        const savedItems = safeGet(STORAGE_KEY_ITEMS, null);
+        if (Array.isArray(savedItems) && savedItems.length > 0) {
+          state.items = savedItems;
+        } else {
+          state.items = SAMPLE_ITEMS.slice();
+        }
+        state.items.forEach((it) => state.knownIds.add(it.id));
+
+        parseRouteFromUrl();
+        applyViewMode();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
