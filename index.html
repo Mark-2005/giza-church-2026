@@ -262,6 +262,107 @@
       background: var(--border-accent);
       border-radius: 9999px;
     }
+
+    /* Layout dropdown */
+    .theme-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .theme-select:focus {
+      outline: none;
+      border-color: var(--accent-warm);
+    }
+    .theme-select option {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    /* Stage 2: Floating Orbit Around Pure QR */
+    .orbit-stage {
+      height: calc(100dvh - 4.5rem);
+      min-height: 520px;
+    }
+    .orbit-qr-halo {
+      box-shadow:
+        0 0 0 12px rgba(251, 191, 36, 0.08),
+        0 0 0 26px rgba(251, 191, 36, 0.04),
+        0 25px 60px -10px rgba(0, 0, 0, 0.55);
+      animation: orbitHaloPulse 4.5s ease-in-out infinite;
+    }
+    body.light-theme .orbit-qr-halo {
+      box-shadow:
+        0 0 0 12px rgba(217, 119, 6, 0.09),
+        0 0 0 26px rgba(217, 119, 6, 0.04),
+        0 20px 50px -12px rgba(15, 23, 42, 0.22);
+    }
+    @keyframes orbitHaloPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.025); }
+    }
+    .orbit-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform, opacity;
+      transition: width 0.6s ease, padding 0.6s ease, font-size 0.6s ease;
+    }
+    .orbit-card-inner {
+      opacity: 0;
+      transform: scale(0.35);
+      animation: orbitSlowAppear 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes orbitSlowAppear {
+      0% { opacity: 0; transform: scale(0.35); }
+      65% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Stage 3: Cinematic Spotlight */
+    .spotlight-stage {
+      min-height: calc(100dvh - 4.5rem);
+    }
+    .spotlight-hero {
+      animation: spotlightReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes spotlightReveal {
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Stage 4: Glowing Floating Lanterns */
+    .lanterns-stage {
+      height: calc(100dvh - 4.5rem);
+      min-height: 520px;
+    }
+    .lantern-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, var(--bg-card) 38%, rgba(245, 158, 11, 0.14) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.2), var(--card-shadow);
+    }
+    body.light-theme .lantern-card {
+      background: linear-gradient(180deg, rgba(254, 243, 199, 0.95) 0%, rgba(255, 255, 255, 0.96) 45%, rgba(254, 243, 199, 0.7) 100%);
+      border: 1px solid rgba(217, 119, 6, 0.38);
+      box-shadow: 0 12px 30px -8px rgba(180, 83, 9, 0.2);
+    }
+    .lantern-flame {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #fbbf24;
+      box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.75);
+    }
+
+    /* Stage 5: Full-Screen Auto-Fitting Mosaic */
+    .mosaic-stage {
+      min-height: calc(100dvh - 4.5rem);
+    }
   </style>
 </head>
 <body class="ambient-bg selection:bg-amber-400/30">
@@ -300,6 +401,17 @@
 
         <!-- Toolbar Controls -->
         <div class="flex items-center gap-2 flex-wrap">
+          <div class="relative inline-flex items-center">
+            <label for="layoutSelect" class="sr-only">شكل العرض</label>
+            <select id="layoutSelect" title="اختر شكل عرض المشاركات" class="theme-select rounded-xl px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer transition hover:border-amber-500/60">
+              <option value="classic">حائط البطاقات (الافتراضي)</option>
+              <option value="orbit">عالم عائم حول الكود (QR فقط)</option>
+              <option value="spotlight">عرض مسرحي (تركيز سينمائي)</option>
+              <option value="lanterns">سماء الفوانيس المضيئة</option>
+              <option value="mosaic">جدارية الفسيفساء الكاملة</option>
+            </select>
+          </div>
+
           <button id="deleteAllBtn" type="button" title="مسح كل المشاركات" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl theme-danger-btn text-xs sm:text-sm font-bold transition">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
             <span>مسح كل المشاركات</span>
@@ -320,8 +432,8 @@
       </div>
     </header>
 
-    <!-- Main Split Screen: QR Code Beside Live Answers Wall -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- STAGE 1 (DEFAULT): CLASSIC SPLIT SCREEN (QR + LIVE WALL) -->
+    <main id="stageClassic" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- RIGHT SIDE (RTL): QR CODE & WELCOME PROMPT -->
       <aside class="lg:col-span-4 lg:sticky lg:top-24">
@@ -409,6 +521,70 @@
         </div>
       </section>
     </main>
+
+    <!-- STAGE 2: FLOATING ORBIT AROUND PURE QR CODE (FULLSCREEN SCALE) -->
+    <section id="stageOrbit" class="hidden orbit-stage relative w-full flex-1 overflow-hidden select-none">
+      <!-- Floating Slow-Motion Responses Layer -->
+      <div id="orbitLayer" class="absolute inset-0 overflow-hidden"></div>
+
+      <!-- Center Pure QR Code (NO words, NO labels, NO buttons) -->
+      <div id="orbitQrAnchor" class="orbit-qr-halo absolute top-1/2 left-1/2 z-20 bg-white p-4 sm:p-5 rounded-3xl border-4 border-amber-500/40">
+        <div id="orbitQrContainer" class="qr-wrapper w-[210px] h-[210px] sm:w-[240px] sm:h-[240px] flex items-center justify-center"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: CINEMATIC SPOTLIGHT (BIG STAGE FOCUS) -->
+    <section id="stageSpotlight" class="hidden spotlight-stage relative w-full flex-1 flex flex-col justify-between px-4 sm:px-10 py-6 sm:py-10 overflow-hidden">
+      <div class="flex-1 flex flex-col items-center justify-center max-w-5xl mx-auto w-full text-center">
+        <div id="spotlightCard" class="w-full glass-panel rounded-[2rem] p-8 sm:p-14 relative overflow-hidden">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Subtle Playback Controls -->
+        <div class="mt-5 flex items-center justify-center gap-3">
+          <button id="spotlightPrevBtn" type="button" class="p-2.5 rounded-full theme-subtle-btn transition" title="السابق">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+          <button id="spotlightPauseBtn" type="button" class="px-4 py-2 rounded-full theme-accent-btn text-xs font-bold inline-flex items-center gap-1.5 transition">
+            <span id="spotlightPauseIcon" class="inline-flex items-center"><i data-lucide="pause" class="w-4 h-4"></i></span>
+            <span id="spotlightCounter">0 / 0</span>
+          </button>
+          <button id="spotlightNextBtn" type="button" class="p-2.5 rounded-full theme-subtle-btn transition" title="التالي">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Strip + Compact Corner QR -->
+      <div class="mt-6 flex items-end justify-between gap-4 flex-wrap lg:flex-nowrap">
+        <div id="spotlightStrip" class="flex-1 flex items-center gap-3 overflow-x-auto pb-2 wall-scroll"></div>
+        <div class="bg-white p-2.5 rounded-2xl shadow-xl border-2 border-amber-500/40 shrink-0">
+          <div id="spotlightQrContainer" class="qr-wrapper w-[124px] h-[124px] flex items-center justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: GLOWING FLOATING LANTERNS (NEW YEAR SKY) -->
+    <section id="stageLanterns" class="hidden lanterns-stage relative w-full flex-1 overflow-hidden select-none">
+      <div id="lanternsLayer" class="absolute inset-0 overflow-hidden"></div>
+      <!-- Compact Floating QR in bottom-right corner -->
+      <div class="absolute bottom-5 right-5 z-20 bg-white p-3 rounded-2xl shadow-2xl border-4 border-amber-500/40">
+        <div id="lanternsQrContainer" class="qr-wrapper w-[140px] h-[140px] flex items-center justify-center"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: FULL-SCREEN AUTO-FITTING MOSAIC -->
+    <section id="stageMosaic" class="hidden mosaic-stage relative w-full flex-1 px-4 sm:px-6 py-5 pb-44">
+      <div id="mosaicGrid" class="grid gap-3.5 w-full"></div>
+      <div id="mosaicEmpty" class="hidden glass-panel rounded-3xl p-12 text-center max-w-lg mx-auto mt-16">
+        <h4 class="text-lg font-bold mb-1">في انتظار أول مشاركة شكر!</h4>
+        <p class="text-sm theme-secondary">امسح الـ QR Code بكاميرا موبايلك وهتظهر مشاركتك هنا فوراً.</p>
+      </div>
+      <!-- Compact Floating QR in bottom-left corner (RTL) -->
+      <div class="fixed bottom-5 left-5 z-20 bg-white p-3 rounded-2xl shadow-2xl border-4 border-amber-500/40">
+        <div id="mosaicQrContainer" class="qr-wrapper w-[136px] h-[136px] flex items-center justify-center"></div>
+      </div>
+    </section>
   </div>
 
   <!-- =========================================================
@@ -547,6 +723,7 @@
       const STORAGE_KEY_ITEMS = 'giza_church_2026_items_v1';
       const STORAGE_KEY_CONFIG = 'giza_church_2026_config_v1';
       const STORAGE_KEY_THEME = 'giza_church_2026_theme_v1';
+      const STORAGE_KEY_LAYOUT = 'giza_church_2026_layout_v1';
       const CHANNEL_NAME = 'giza_church_2026_live_channel';
       const POLL_INTERVAL_MS = 2500;
 
@@ -602,16 +779,22 @@
       // --- App State ---
       const state = {
         mode: DEFAULT_MODE, // 'display' | 'submit'
+        layout: 'classic',  // 'classic' | 'orbit' | 'spotlight' | 'lanterns' | 'mosaic'
         items: [],
         knownIds: new Set(),
         config: {
           hostedUrl: DEFAULT_CONFIG.hostedUrl,
           firebaseUrl: DEFAULT_CONFIG.firebaseUrl
         },
-        autoScroll: false,
-        autoScrollTimer: null,
         pollTimer: null,
-        lightTheme: false
+        lightTheme: false,
+        // Spotlight state
+        spotlightIndex: 0,
+        spotlightPaused: false,
+        spotlightTimer: null,
+        // Animation frames
+        orbitRaf: null,
+        lanternsRaf: null
       };
 
       // BroadcastChannel for instant multi-tab updates on same browser
@@ -628,6 +811,28 @@
       const els = {
         displayView: document.getElementById('displayView'),
         submitView: document.getElementById('submitView'),
+        layoutSelect: document.getElementById('layoutSelect'),
+        stageClassic: document.getElementById('stageClassic'),
+        stageOrbit: document.getElementById('stageOrbit'),
+        orbitLayer: document.getElementById('orbitLayer'),
+        orbitQrAnchor: document.getElementById('orbitQrAnchor'),
+        orbitQrContainer: document.getElementById('orbitQrContainer'),
+        stageSpotlight: document.getElementById('stageSpotlight'),
+        spotlightCard: document.getElementById('spotlightCard'),
+        spotlightStrip: document.getElementById('spotlightStrip'),
+        spotlightQrContainer: document.getElementById('spotlightQrContainer'),
+        spotlightPrevBtn: document.getElementById('spotlightPrevBtn'),
+        spotlightNextBtn: document.getElementById('spotlightNextBtn'),
+        spotlightPauseBtn: document.getElementById('spotlightPauseBtn'),
+        spotlightPauseIcon: document.getElementById('spotlightPauseIcon'),
+        spotlightCounter: document.getElementById('spotlightCounter'),
+        stageLanterns: document.getElementById('stageLanterns'),
+        lanternsLayer: document.getElementById('lanternsLayer'),
+        lanternsQrContainer: document.getElementById('lanternsQrContainer'),
+        stageMosaic: document.getElementById('stageMosaic'),
+        mosaicGrid: document.getElementById('mosaicGrid'),
+        mosaicEmpty: document.getElementById('mosaicEmpty'),
+        mosaicQrContainer: document.getElementById('mosaicQrContainer'),
         qrcodeContainer: document.getElementById('qrcodeContainer'),
         qrWarningBanner: document.getElementById('qrWarningBanner'),
         qrWarningText: document.getElementById('qrWarningText'),
@@ -942,10 +1147,34 @@
         return { toSvg };
       })();
 
+      function renderQrInto(container, qrContent, size) {
+        if (!container) return;
+        container.innerHTML = '';
+        let rendered = false;
+        if (typeof QRCode !== 'undefined') {
+          try {
+            new QRCode(container, {
+              text: qrContent,
+              width: size,
+              height: size,
+              colorDark: '#000000',
+              colorLight: '#ffffff',
+              correctLevel: qrContent.length > 120 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M
+            });
+            rendered = true;
+          } catch (err) {
+            container.innerHTML = '';
+            rendered = false;
+          }
+        }
+        if (!rendered) {
+          container.innerHTML = MiniQR.toSvg(qrContent, size);
+        }
+      }
+
       function renderQRCode() {
         const env = detectHostEnvironment();
         const targetUrl = buildSubmitUrl();
-        els.qrcodeContainer.innerHTML = '';
 
         // Show clear operator warning if page has no public mobile-reachable URL
         let warningMsg = '';
@@ -968,28 +1197,12 @@
           els.qrWarningBanner.classList.add('hidden');
         }
 
-        // Render crisp high-contrast QR code (fallback safely if QRCode.js overflows on long URLs)
-        const qrContent = targetUrl || 'https://app.netlify.com/drop';
-        let rendered = false;
-        if (typeof QRCode !== 'undefined') {
-          try {
-            new QRCode(els.qrcodeContainer, {
-              text: qrContent,
-              width: 220,
-              height: 220,
-              colorDark: '#000000',
-              colorLight: '#ffffff',
-              correctLevel: qrContent.length > 120 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M
-            });
-            rendered = true;
-          } catch (err) {
-            els.qrcodeContainer.innerHTML = '';
-            rendered = false;
-          }
-        }
-        if (!rendered) {
-          els.qrcodeContainer.innerHTML = MiniQR.toSvg(qrContent, 220);
-        }
+        const qrContent = targetUrl || 'https://mark-2005.github.io/giza-church-2026/?mode=submit';
+        renderQrInto(els.qrcodeContainer, qrContent, 220);
+        renderQrInto(els.orbitQrContainer, qrContent, 240);
+        renderQrInto(els.spotlightQrContainer, qrContent, 124);
+        renderQrInto(els.lanternsQrContainer, qrContent, 140);
+        renderQrInto(els.mosaicQrContainer, qrContent, 136);
 
         if (state.config.firebaseUrl) {
           els.qrModeHint.textContent = 'امسح الكود بكاميرا موبايلك (iOS أو Android) وهتظهر مشاركتك على الشاشة فوراً.';
@@ -1028,6 +1241,7 @@
 
       function applyViewMode() {
         if (state.mode === 'submit') {
+          stopAllStageAnimations();
           els.displayView.classList.add('hidden');
           els.submitView.classList.remove('hidden');
           els.mobileFormContainer.classList.remove('hidden');
@@ -1038,7 +1252,7 @@
           els.submitView.classList.add('hidden');
           els.displayView.classList.remove('hidden');
           renderQRCode();
-          renderWall();
+          applyLayout(state.layout, false);
           startPollingIfConfigured();
         }
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -1077,6 +1291,12 @@
         if (items.length === 0) {
           els.wallContainer.innerHTML = '';
           els.emptyWallState.classList.remove('hidden');
+          if (state.mode === 'display') {
+            if (state.layout === 'orbit') syncOrbitStage(items, newlyAddedIds);
+            else if (state.layout === 'spotlight') renderSpotlightStage(items, newlyAddedIds);
+            else if (state.layout === 'lanterns') syncLanternsStage(items);
+            else if (state.layout === 'mosaic') renderMosaicStage(items, newlyAddedIds);
+          }
           return;
         }
         els.emptyWallState.classList.add('hidden');
@@ -1121,6 +1341,509 @@
         });
 
         els.lastUpdatedLabel.textContent = `آخر تحديث: ${new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+
+        // Keep active alternate display stage synced
+        if (state.mode === 'display') {
+          if (state.layout === 'orbit') syncOrbitStage(items, newlyAddedIds);
+          else if (state.layout === 'spotlight') renderSpotlightStage(items, newlyAddedIds);
+          else if (state.layout === 'lanterns') syncLanternsStage(items);
+          else if (state.layout === 'mosaic') renderMosaicStage(items, newlyAddedIds);
+        }
+      }
+
+      // =========================================================================
+      // DISPLAY LAYOUTS / THEMES CONTROLLER (5 PROJECTOR LOOKS)
+      // =========================================================================
+      const orbitBodies = new Map();
+      const lanternBodies = new Map();
+      let orbitLastTime = 0;
+      let lanternsLastTime = 0;
+
+      function stopAllStageAnimations() {
+        if (state.orbitRaf) {
+          cancelAnimationFrame(state.orbitRaf);
+          state.orbitRaf = null;
+        }
+        if (state.lanternsRaf) {
+          cancelAnimationFrame(state.lanternsRaf);
+          state.lanternsRaf = null;
+        }
+        if (state.spotlightTimer) {
+          clearInterval(state.spotlightTimer);
+          state.spotlightTimer = null;
+        }
+      }
+
+      function applyLayout(layoutName, persist = true) {
+        const valid = ['classic', 'orbit', 'spotlight', 'lanterns', 'mosaic'];
+        const chosen = valid.includes(layoutName) ? layoutName : 'classic';
+        state.layout = chosen;
+        if (els.layoutSelect) els.layoutSelect.value = chosen;
+        if (persist) safeSet(STORAGE_KEY_LAYOUT, chosen);
+
+        stopAllStageAnimations();
+
+        els.stageClassic.classList.toggle('hidden', chosen !== 'classic');
+        els.stageOrbit.classList.toggle('hidden', chosen !== 'orbit');
+        els.stageSpotlight.classList.toggle('hidden', chosen !== 'spotlight');
+        els.stageLanterns.classList.toggle('hidden', chosen !== 'lanterns');
+        els.stageMosaic.classList.toggle('hidden', chosen !== 'mosaic');
+
+        const items = [...state.items].sort((a, b) => b.createdAt - a.createdAt);
+        els.totalCountBadge.textContent = String(items.length);
+
+        if (chosen === 'classic') {
+          renderWall();
+        } else if (chosen === 'orbit') {
+          syncOrbitStage(items, new Set());
+          startOrbitLoop();
+        } else if (chosen === 'spotlight') {
+          state.spotlightIndex = 0;
+          renderSpotlightStage(items, new Set());
+          startSpotlightTimer();
+        } else if (chosen === 'lanterns') {
+          syncLanternsStage(items);
+          startLanternsLoop();
+        } else if (chosen === 'mosaic') {
+          renderMosaicStage(items, new Set());
+        }
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      // --- STAGE 2: FLOATING ORBIT AROUND PURE QR CODE (SLOW-MOTION + AUTO-SHRINK) ---
+      function computeOrbitScale(count, stageW, stageH, qrWallRadius) {
+        const usableArea = Math.max(120000, stageW * stageH - Math.PI * qrWallRadius * qrWallRadius * 1.18);
+        const perCardBudget = (usableArea * 0.56) / Math.max(1, count);
+        const rawScale = Math.sqrt(perCardBudget / (280 * 145));
+        return Math.min(1.05, Math.max(0.42, rawScale));
+      }
+
+      function applyOrbitCardScale(body, scale) {
+        const cardW = Math.round(270 * scale);
+        const pad = Math.max(8, Math.round(15 * scale));
+        const fontSize = Math.max(10.5, 16 * scale);
+        const metaSize = Math.max(9.5, 12 * scale);
+        body.el.style.width = `${cardW}px`;
+        const inner = body.el.firstElementChild;
+        if (inner) {
+          inner.style.padding = `${pad}px`;
+          const textEl = inner.querySelector('.orbit-text');
+          const authorEl = inner.querySelector('.orbit-author');
+          if (textEl) textEl.style.fontSize = `${fontSize.toFixed(1)}px`;
+          if (authorEl) authorEl.style.fontSize = `${metaSize.toFixed(1)}px`;
+        }
+        body.w = cardW;
+        body.h = body.el.offsetHeight || Math.round(115 * scale);
+      }
+
+      function syncOrbitStage(items, newlyAddedIds) {
+        const stageW = els.stageOrbit.clientWidth || window.innerWidth;
+        const stageH = els.stageOrbit.clientHeight || (window.innerHeight - 72);
+        const cx = stageW / 2;
+        const cy = stageH / 2;
+        const qrRect = els.orbitQrAnchor.getBoundingClientRect();
+        const qrHalf = Math.max(125, Math.hypot(qrRect.width || 260, qrRect.height || 260) / 2);
+        const qrWallRadius = qrHalf + 24;
+
+        const activeIds = new Set(items.map((it) => it.id));
+
+        // Remove deleted items
+        for (const [id, body] of orbitBodies.entries()) {
+          if (!activeIds.has(id)) {
+            body.el.remove();
+            orbitBodies.delete(id);
+          }
+        }
+
+        const scale = computeOrbitScale(items.length, stageW, stageH, qrWallRadius);
+        const cardW = Math.round(270 * scale);
+
+        items.forEach((item, idx) => {
+          let body = orbitBodies.get(item.id);
+          if (!body) {
+            const el = document.createElement('div');
+            el.className = 'orbit-card group';
+            const authorLabel = item.author && item.author.trim() ? item.author.trim() : 'مشارك من العائلة';
+            el.innerHTML = `
+              <div class="orbit-card-inner glass-panel rounded-2xl relative shadow-xl">
+                <button type="button" data-delete-id="${escapeHtml(item.id)}" title="إخفاء المشاركة" class="orbit-del-btn opacity-0 group-hover:opacity-100 absolute top-2 left-2 p-1 rounded-lg theme-danger-btn transition z-10">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i>
+                </button>
+                <p class="orbit-text font-bold leading-snug break-words mb-2">${escapeHtml(item.text)}</p>
+                <div class="orbit-author theme-accent font-extrabold flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                  <span class="truncate">${escapeHtml(authorLabel)}</span>
+                </div>
+              </div>
+            `;
+            el.querySelector('.orbit-del-btn').addEventListener('click', () => deleteItem(item.id));
+            els.orbitLayer.appendChild(el);
+
+            // Spawn around the QR code on an evenly distributed golden angle
+            const angle = (idx * 2.39996 + (newlyAddedIds.has(item.id) ? Math.random() * 0.6 : 0)) % (Math.PI * 2);
+            const minR = qrWallRadius + cardW * 0.55 + 16;
+            const maxR = Math.max(minR + 40, Math.min(stageW, stageH) * 0.45);
+            const spawnR = minR + Math.random() * Math.max(20, maxR - minR);
+            const x = Math.max(16, Math.min(stageW - cardW - 16, cx + Math.cos(angle) * spawnR - cardW / 2));
+            const y = Math.max(16, Math.min(stageH - 130, cy + Math.sin(angle) * spawnR - 55));
+
+            // Slow-motion tangential orbital velocity + subtle random drift
+            const speed = 16 + Math.random() * 14; // px/sec (smooth slow motion)
+            const dir = idx % 2 === 0 ? 1 : -1;
+            const tx = -Math.sin(angle) * dir;
+            const ty = Math.cos(angle) * dir;
+
+            body = {
+              id: item.id,
+              el,
+              x,
+              y,
+              vx: tx * speed + (Math.random() - 0.5) * 8,
+              vy: ty * speed + (Math.random() - 0.5) * 8,
+              w: cardW,
+              h: 110,
+              orbitDir: dir
+            };
+            orbitBodies.set(item.id, body);
+          }
+
+          applyOrbitCardScale(body, scale);
+          body.el.style.transform = `translate3d(${body.x.toFixed(1)}px, ${body.y.toFixed(1)}px, 0)`;
+        });
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function startOrbitLoop() {
+        if (state.orbitRaf) cancelAnimationFrame(state.orbitRaf);
+        orbitLastTime = performance.now();
+
+        function step(now) {
+          if (state.layout !== 'orbit' || state.mode !== 'display') {
+            state.orbitRaf = null;
+            return;
+          }
+
+          const dt = Math.min(0.05, Math.max(0.004, (now - orbitLastTime) / 1000));
+          orbitLastTime = now;
+
+          const stageW = els.stageOrbit.clientWidth || window.innerWidth;
+          const stageH = els.stageOrbit.clientHeight || (window.innerHeight - 72);
+          const cx = stageW / 2;
+          const cy = stageH / 2;
+          const qrRect = els.orbitQrAnchor.getBoundingClientRect();
+          const qrWallRadius = Math.max(125, Math.hypot(qrRect.width || 260, qrRect.height || 260) / 2) + 22;
+          const pad = 14;
+
+          const list = Array.from(orbitBodies.values());
+
+          // Update positions + orbital curl + wall collisions
+          for (let i = 0; i < list.length; i++) {
+            const b = list[i];
+            b.h = b.el.offsetHeight || b.h;
+            b.w = b.el.offsetWidth || b.w;
+
+            // Subtle tangential orbital swirl around center QR
+            const bx = b.x + b.w / 2;
+            const by = b.y + b.h / 2;
+            const dx = bx - cx;
+            const dy = by - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const tx = -ny * b.orbitDir;
+            const ty = nx * b.orbitDir;
+
+            b.vx += tx * 3.5 * dt;
+            b.vy += ty * 3.5 * dt;
+
+            // Clamp to dreamy slow-motion speed
+            const spd = Math.hypot(b.vx, b.vy) || 1;
+            const minSpd = 12;
+            const maxSpd = 30;
+            if (spd > maxSpd) {
+              b.vx = (b.vx / spd) * maxSpd;
+              b.vy = (b.vy / spd) * maxSpd;
+            } else if (spd < minSpd) {
+              b.vx = (b.vx / spd) * minSpd;
+              b.vy = (b.vy / spd) * minSpd;
+            }
+
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+
+            // Bounce off outer fullscreen walls
+            if (b.x < pad) {
+              b.x = pad;
+              b.vx = Math.abs(b.vx);
+            } else if (b.x + b.w > stageW - pad) {
+              b.x = Math.max(pad, stageW - pad - b.w);
+              b.vx = -Math.abs(b.vx);
+            }
+            if (b.y < pad) {
+              b.y = pad;
+              b.vy = Math.abs(b.vy);
+            } else if (b.y + b.h > stageH - pad) {
+              b.y = Math.max(pad, stageH - pad - b.h);
+              b.vy = -Math.abs(b.vy);
+            }
+
+            // Bounce off invisible circular wall around the center QR code
+            const nbx = b.x + b.w / 2;
+            const nby = b.y + b.h / 2;
+            const rdx = nbx - cx;
+            const rdy = nby - cy;
+            const rdist = Math.hypot(rdx, rdy) || 1;
+            const cardRadius = Math.hypot(b.w / 2, b.h / 2) * 0.86;
+            const minCenterDist = qrWallRadius + cardRadius;
+
+            if (rdist < minCenterDist) {
+              const rnx = rdx / rdist;
+              const rny = rdy / rdist;
+              const push = minCenterDist - rdist;
+              b.x += rnx * push;
+              b.y += rny * push;
+              const dot = b.vx * rnx + b.vy * rny;
+              if (dot < 0) {
+                b.vx -= 1.85 * dot * rnx;
+                b.vy -= 1.85 * dot * rny;
+              }
+            }
+          }
+
+          // Gentle card-to-card separation so responses don't cover each other
+          for (let i = 0; i < list.length; i++) {
+            for (let j = i + 1; j < list.length; j++) {
+              const a = list[i];
+              const b = list[j];
+              const overlapX = Math.min(a.x + a.w + 8, b.x + b.w + 8) - Math.max(a.x, b.x);
+              const overlapY = Math.min(a.y + a.h + 8, b.y + b.h + 8) - Math.max(a.y, b.y);
+              if (overlapX > 0 && overlapY > 0) {
+                const acx = a.x + a.w / 2;
+                const acy = a.y + a.h / 2;
+                const bcx = b.x + b.w / 2;
+                const bcy = b.y + b.h / 2;
+                const sepX = acx - bcx;
+                const sepY = acy - bcy;
+                const sepD = Math.hypot(sepX, sepY) || 1;
+                const pushAmt = Math.min(overlapX, overlapY) * 0.14;
+                const ux = sepX / sepD;
+                const uy = sepY / sepD;
+                a.x += ux * pushAmt;
+                a.y += uy * pushAmt;
+                b.x -= ux * pushAmt;
+                b.y -= uy * pushAmt;
+                a.vx += ux * 4 * dt;
+                a.vy += uy * 4 * dt;
+                b.vx -= ux * 4 * dt;
+                b.vy -= uy * 4 * dt;
+              }
+            }
+          }
+
+          // Apply final transforms
+          for (let i = 0; i < list.length; i++) {
+            const b = list[i];
+            b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+          }
+
+          state.orbitRaf = requestAnimationFrame(step);
+        }
+
+        state.orbitRaf = requestAnimationFrame(step);
+      }
+
+      // --- STAGE 3: CINEMATIC SPOTLIGHT ---
+      function renderSpotlightStage(items, newlyAddedIds) {
+        if (newlyAddedIds && newlyAddedIds.size > 0) {
+          state.spotlightIndex = 0;
+        }
+        if (items.length === 0) {
+          els.spotlightCard.innerHTML = `
+            <div class="py-12">
+              <p class="text-2xl sm:text-4xl font-black mb-3">في انتظار أول مشاركة شكر!</p>
+              <p class="text-base sm:text-lg theme-secondary">امسح الـ QR Code بكاميرا موبايلك واكتب حاجة تشكر ربنا عليها في 2026</p>
+            </div>
+          `;
+          els.spotlightCounter.textContent = '0 / 0';
+          els.spotlightStrip.innerHTML = '';
+          return;
+        }
+
+        state.spotlightIndex = ((state.spotlightIndex % items.length) + items.length) % items.length;
+        const current = items[state.spotlightIndex];
+        const authorLabel = current.author && current.author.trim() ? current.author.trim() : 'مشارك من العائلة';
+
+        els.spotlightCard.innerHTML = `
+          <div class="spotlight-hero">
+            <div class="theme-accent text-5xl sm:text-6xl font-serif leading-none mb-4 opacity-70 select-none">“</div>
+            <p class="text-2xl sm:text-4xl lg:text-5xl font-black leading-snug break-words mb-8">
+              ${escapeHtml(current.text)}
+            </p>
+            <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full theme-accent-box">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="text-base sm:text-xl font-extrabold theme-accent">${escapeHtml(authorLabel)}</span>
+              <span class="text-xs theme-muted">• ${formatRelativeTime(current.createdAt)}</span>
+            </div>
+          </div>
+        `;
+        els.spotlightCounter.textContent = `${state.spotlightIndex + 1} / ${items.length}`;
+
+        els.spotlightStrip.innerHTML = items.slice(0, 12).map((it, idx) => {
+          const active = idx === state.spotlightIndex;
+          return `
+            <button type="button" data-spot-idx="${idx}" class="shrink-0 max-w-[230px] text-right px-3.5 py-2.5 rounded-xl transition ${active ? 'theme-accent-btn ring-2 ring-amber-400/50' : 'glass-panel opacity-75 hover:opacity-100'}">
+              <p class="text-xs font-bold truncate">${escapeHtml(it.text)}</p>
+              <p class="text-[10px] theme-muted mt-0.5 truncate">${escapeHtml(it.author || 'مشارك من العائلة')}</p>
+            </button>
+          `;
+        }).join('');
+
+        els.spotlightStrip.querySelectorAll('[data-spot-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.spotlightIndex = Number(btn.getAttribute('data-spot-idx')) || 0;
+            renderSpotlightStage(items, new Set());
+          });
+        });
+      }
+
+      function startSpotlightTimer() {
+        if (state.spotlightTimer) clearInterval(state.spotlightTimer);
+        state.spotlightTimer = setInterval(() => {
+          if (state.layout !== 'spotlight' || state.mode !== 'display' || state.spotlightPaused) return;
+          const items = [...state.items].sort((a, b) => b.createdAt - a.createdAt);
+          if (items.length <= 1) return;
+          state.spotlightIndex = (state.spotlightIndex + 1) % items.length;
+          renderSpotlightStage(items, new Set());
+        }, 6500);
+      }
+
+      // --- STAGE 4: GLOWING FLOATING LANTERNS ---
+      function syncLanternsStage(items) {
+        const stageW = els.stageLanterns.clientWidth || window.innerWidth;
+        const stageH = els.stageLanterns.clientHeight || (window.innerHeight - 72);
+        const activeIds = new Set(items.map((it) => it.id));
+
+        for (const [id, b] of lanternBodies.entries()) {
+          if (!activeIds.has(id)) {
+            b.el.remove();
+            lanternBodies.delete(id);
+          }
+        }
+
+        const scale = Math.min(1, Math.max(0.52, Math.sqrt((stageW * stageH * 0.48) / (Math.max(1, items.length) * 260 * 150))));
+        const cardW = Math.round(255 * scale);
+        const fontSize = Math.max(11, 15.5 * scale);
+
+        items.forEach((item, idx) => {
+          let b = lanternBodies.get(item.id);
+          if (!b) {
+            const el = document.createElement('div');
+            el.className = 'lantern-card rounded-3xl p-4 group';
+            const authorLabel = item.author && item.author.trim() ? item.author.trim() : 'مشارك من العائلة';
+            el.innerHTML = `
+              <div class="flex items-center justify-between mb-2">
+                <span class="lantern-flame"></span>
+                <span class="text-[11px] font-extrabold theme-accent truncate max-w-[75%]">${escapeHtml(authorLabel)}</span>
+              </div>
+              <p class="lantern-text font-bold leading-relaxed break-words">${escapeHtml(item.text)}</p>
+            `;
+            els.lanternsLayer.appendChild(el);
+
+            const lanes = Math.max(2, Math.floor((stageW - 60) / (cardW + 24)));
+            const lane = idx % lanes;
+            const baseX = 24 + lane * ((stageW - cardW - 48) / Math.max(1, lanes - 1)) + (Math.random() - 0.5) * 30;
+            const y = stageH * 0.15 + ((idx * 137) % Math.max(200, stageH));
+
+            b = {
+              id: item.id,
+              el,
+              baseX: Math.max(18, Math.min(stageW - cardW - 18, baseX)),
+              y,
+              speed: 18 + Math.random() * 14,
+              phase: Math.random() * Math.PI * 2,
+              swayAmp: 12 + Math.random() * 16,
+              swayFreq: 0.45 + Math.random() * 0.35
+            };
+            lanternBodies.set(item.id, b);
+          }
+
+          b.el.style.width = `${cardW}px`;
+          const textEl = b.el.querySelector('.lantern-text');
+          if (textEl) textEl.style.fontSize = `${fontSize.toFixed(1)}px`;
+        });
+      }
+
+      function startLanternsLoop() {
+        if (state.lanternsRaf) cancelAnimationFrame(state.lanternsRaf);
+        lanternsLastTime = performance.now();
+
+        function step(now) {
+          if (state.layout !== 'lanterns' || state.mode !== 'display') {
+            state.lanternsRaf = null;
+            return;
+          }
+          const dt = Math.min(0.05, Math.max(0.004, (now - lanternsLastTime) / 1000));
+          lanternsLastTime = now;
+          const t = now / 1000;
+          const stageW = els.stageLanterns.clientWidth || window.innerWidth;
+          const stageH = els.stageLanterns.clientHeight || (window.innerHeight - 72);
+
+          for (const b of lanternBodies.values()) {
+            b.y -= b.speed * dt;
+            const h = b.el.offsetHeight || 130;
+            const w = b.el.offsetWidth || 240;
+            if (b.y + h < -20) {
+              b.y = stageH + 20;
+              b.baseX = 20 + Math.random() * Math.max(40, stageW - w - 40);
+            }
+            const x = Math.max(12, Math.min(stageW - w - 12, b.baseX + Math.sin(t * b.swayFreq + b.phase) * b.swayAmp));
+            b.el.style.transform = `translate3d(${x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+          }
+
+          state.lanternsRaf = requestAnimationFrame(step);
+        }
+
+        state.lanternsRaf = requestAnimationFrame(step);
+      }
+
+      // --- STAGE 5: FULL-SCREEN AUTO-FITTING MOSAIC ---
+      function renderMosaicStage(items, newlyAddedIds) {
+        if (items.length === 0) {
+          els.mosaicGrid.innerHTML = '';
+          els.mosaicEmpty.classList.remove('hidden');
+          return;
+        }
+        els.mosaicEmpty.classList.add('hidden');
+
+        const n = items.length;
+        const cols = n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : n <= 25 ? 5 : 6;
+        const textClass = n <= 6 ? 'text-xl sm:text-2xl' : n <= 14 ? 'text-base sm:text-lg' : n <= 25 ? 'text-sm sm:text-base' : 'text-xs sm:text-sm';
+        const padClass = n <= 9 ? 'p-5' : n <= 20 ? 'p-4' : 'p-3';
+
+        els.mosaicGrid.style.gridTemplateColumns = `repeat(auto-fill, minmax(${Math.max(190, Math.floor(1350 / cols))}px, 1fr))`;
+
+        els.mosaicGrid.innerHTML = items.map((item) => {
+          const isNew = newlyAddedIds && newlyAddedIds.has(item.id);
+          const authorLabel = item.author && item.author.trim() ? item.author.trim() : 'مشارك من العائلة';
+          return `
+            <article class="glass-panel rounded-2xl ${padClass} flex flex-col justify-between gap-3 relative group ${isNew ? 'card-new' : ''}">
+              <p class="${textClass} font-bold leading-relaxed break-words">${escapeHtml(item.text)}</p>
+              <div class="flex items-center justify-between text-xs theme-muted pt-2 theme-divider">
+                <span class="font-extrabold theme-accent truncate">${escapeHtml(authorLabel)}</span>
+                <button type="button" data-delete-id="${escapeHtml(item.id)}" title="إخفاء المشاركة" class="mosaic-del-btn opacity-0 group-hover:opacity-100 p-1 rounded-lg theme-danger-btn transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        els.mosaicGrid.querySelectorAll('.mosaic-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => deleteItem(btn.getAttribute('data-delete-id')));
+        });
+        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
       function celebrateNewEntry() {
@@ -1589,6 +2312,44 @@
         }
       });
 
+      // Layout Dropdown & Spotlight Controls & Resize
+      els.layoutSelect.addEventListener('change', (e) => {
+        applyLayout(e.target.value, true);
+      });
+
+      els.spotlightPrevBtn.addEventListener('click', () => {
+        const items = [...state.items].sort((a, b) => b.createdAt - a.createdAt);
+        if (items.length === 0) return;
+        state.spotlightIndex = (state.spotlightIndex - 1 + items.length) % items.length;
+        renderSpotlightStage(items, new Set());
+      });
+
+      els.spotlightNextBtn.addEventListener('click', () => {
+        const items = [...state.items].sort((a, b) => b.createdAt - a.createdAt);
+        if (items.length === 0) return;
+        state.spotlightIndex = (state.spotlightIndex + 1) % items.length;
+        renderSpotlightStage(items, new Set());
+      });
+
+      els.spotlightPauseBtn.addEventListener('click', () => {
+        state.spotlightPaused = !state.spotlightPaused;
+        els.spotlightPauseIcon.innerHTML = `<i data-lucide="${state.spotlightPaused ? 'play' : 'pause'}" class="w-4 h-4"></i>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      });
+
+      let resizeTimeout = null;
+      function handleStageResize() {
+        if (resizeTimeout) clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          if (state.mode !== 'display') return;
+          const items = [...state.items].sort((a, b) => b.createdAt - a.createdAt);
+          if (state.layout === 'orbit') syncOrbitStage(items, new Set());
+          else if (state.layout === 'lanterns') syncLanternsStage(items);
+        }, 120);
+      }
+      window.addEventListener('resize', handleStageResize);
+      document.addEventListener('fullscreenchange', handleStageResize);
+
       window.addEventListener('hashchange', () => {
         parseRouteFromUrl();
         applyViewMode();
@@ -1604,6 +2365,10 @@
         const savedTheme = safeGet(STORAGE_KEY_THEME, false);
         state.lightTheme = Boolean(savedTheme);
         applyTheme();
+
+        const savedLayout = safeGet(STORAGE_KEY_LAYOUT, 'classic');
+        state.layout = typeof savedLayout === 'string' ? savedLayout : 'classic';
+        if (els.layoutSelect) els.layoutSelect.value = state.layout;
 
         const savedItems = safeGet(STORAGE_KEY_ITEMS, null);
         if (Array.isArray(savedItems)) {
