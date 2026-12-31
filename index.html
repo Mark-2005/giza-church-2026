@@ -1245,7 +1245,7 @@
                 </div>
               </div>
 
-              <p class="text-base sm:text-lg font-semibold leading-relaxed break-words">
+              <p class="text-lg sm:text-xl font-bold leading-relaxed break-words">
                 ${escapeHtml(item.text)}
               </p>
 
@@ -1370,16 +1370,16 @@
 
       // --- STAGE 2: FLOATING ORBIT AROUND PURE QR CODE (SLOW-MOTION + AUTO-SHRINK) ---
       function computeOrbitScale(count, stageW, stageH, qrWallRadius) {
-        const usableArea = Math.max(100000, stageW * stageH - Math.PI * qrWallRadius * qrWallRadius * 1.25);
-        const perCardBudget = (usableArea * 0.36) / Math.max(1, count);
-        const rawScale = Math.sqrt(perCardBudget / (245 * 125));
-        return Math.min(0.95, Math.max(0.42, rawScale));
+        const usableArea = Math.max(120000, stageW * stageH - Math.PI * qrWallRadius * qrWallRadius * 1.2);
+        const perCardBudget = (usableArea * 0.50) / Math.max(1, count);
+        const rawScale = Math.sqrt(perCardBudget / (290 * 155));
+        return Math.min(1.35, Math.max(0.46, rawScale));
       }
 
       function applyOrbitCardScale(body, scale) {
-        const cardW = Math.round(240 * scale);
-        const pad = Math.max(8, Math.round(13 * scale));
-        const fontSize = Math.max(10.5, 15 * scale);
+        const cardW = Math.round(280 * scale);
+        const pad = Math.max(9, Math.round(16 * scale));
+        const fontSize = Math.max(12, 20 * scale);
         body.el.style.width = `${cardW}px`;
         const inner = body.el.firstElementChild;
         if (inner) {
@@ -1388,7 +1388,7 @@
           if (textEl) textEl.style.fontSize = `${fontSize.toFixed(1)}px`;
         }
         body.w = cardW;
-        body.h = body.el.offsetHeight || Math.round(105 * scale);
+        body.h = body.el.offsetHeight || Math.round(125 * scale);
       }
 
       function syncOrbitStage(items, newlyAddedIds) {
@@ -1604,11 +1604,11 @@
       }
 
       function computeSideOrbitScale(count, openW, stageH) {
-        const usableArea = Math.max(100000, openW * stageH);
-        const perCardBudget = (usableArea * 0.36) / Math.max(1, count);
-        const rawScale = Math.sqrt(perCardBudget / (245 * 125));
-        const widthCap = Math.min(0.95, Math.max(0.42, (openW * 0.44) / 240));
-        return Math.min(widthCap, Math.max(0.42, rawScale));
+        const usableArea = Math.max(120000, openW * stageH);
+        const perCardBudget = (usableArea * 0.50) / Math.max(1, count);
+        const rawScale = Math.sqrt(perCardBudget / (290 * 155));
+        const widthCap = Math.min(1.35, Math.max(0.46, (openW * 0.46) / 280));
+        return Math.min(widthCap, Math.max(0.46, rawScale));
       }
 
       function syncOrbitRightStage(items, newlyAddedIds) {
