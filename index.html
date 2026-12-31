@@ -1322,30 +1322,73 @@
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
+      // --- SHARED ELASTIC CARD-TO-CARD BOUNCE PHYSICS (NO CLOGGING!) ---
+      function resolveCardCollisions(list, gap = 12) {
+        for (let i = 0; i < list.length; i++) {
+          for (let j = i + 1; j < list.length; j++) {
+            const a = list[i];
+            const b = list[j];
+            const overlapX = Math.min(a.x + a.w + gap, b.x + b.w + gap) - Math.max(a.x, b.x);
+            const overlapY = Math.min(a.y + a.h + gap, b.y + b.h + gap) - Math.max(a.y, b.y);
+            if (overlapX > 0 && overlapY > 0) {
+              if (overlapX < overlapY) {
+                const sign = (a.x + a.w / 2) < (b.x + b.w / 2) ? -1 : 1;
+                const half = overlapX * 0.52;
+                a.x += sign * half;
+                b.x -= sign * half;
+                // Elastic velocity bounce along X when approaching each other
+                if ((a.vx - b.vx) * sign < 0) {
+                  const tmp = a.vx;
+                  a.vx = b.vx;
+                  b.vx = tmp;
+                }
+                // Ensure they actively separate if speeds were nearly equal
+                if (Math.abs(a.vx - b.vx) < 6) {
+                  a.vx = sign * Math.max(12, Math.abs(a.vx));
+                  b.vx = -sign * Math.max(12, Math.abs(b.vx));
+                }
+              } else {
+                const sign = (a.y + a.h / 2) < (b.y + b.h / 2) ? -1 : 1;
+                const half = overlapY * 0.52;
+                a.y += sign * half;
+                b.y -= sign * half;
+                // Elastic velocity bounce along Y when approaching each other
+                if ((a.vy - b.vy) * sign < 0) {
+                  const tmp = a.vy;
+                  a.vy = b.vy;
+                  b.vy = tmp;
+                }
+                if (Math.abs(a.vy - b.vy) < 6) {
+                  a.vy = sign * Math.max(12, Math.abs(a.vy));
+                  b.vy = -sign * Math.max(12, Math.abs(b.vy));
+                }
+              }
+            }
+          }
+        }
+      }
+
       // --- STAGE 2: FLOATING ORBIT AROUND PURE QR CODE (SLOW-MOTION + AUTO-SHRINK) ---
       function computeOrbitScale(count, stageW, stageH, qrWallRadius) {
-        const usableArea = Math.max(120000, stageW * stageH - Math.PI * qrWallRadius * qrWallRadius * 1.18);
-        const perCardBudget = (usableArea * 0.56) / Math.max(1, count);
-        const rawScale = Math.sqrt(perCardBudget / (280 * 145));
-        return Math.min(1.05, Math.max(0.42, rawScale));
+        const usableArea = Math.max(100000, stageW * stageH - Math.PI * qrWallRadius * qrWallRadius * 1.25);
+        const perCardBudget = (usableArea * 0.36) / Math.max(1, count);
+        const rawScale = Math.sqrt(perCardBudget / (245 * 125));
+        return Math.min(0.95, Math.max(0.42, rawScale));
       }
 
       function applyOrbitCardScale(body, scale) {
-        const cardW = Math.round(270 * scale);
-        const pad = Math.max(8, Math.round(15 * scale));
-        const fontSize = Math.max(10.5, 16 * scale);
-        const metaSize = Math.max(9.5, 12 * scale);
+        const cardW = Math.round(240 * scale);
+        const pad = Math.max(8, Math.round(13 * scale));
+        const fontSize = Math.max(10.5, 15 * scale);
         body.el.style.width = `${cardW}px`;
         const inner = body.el.firstElementChild;
         if (inner) {
           inner.style.padding = `${pad}px`;
           const textEl = inner.querySelector('.orbit-text');
-          const authorEl = inner.querySelector('.orbit-author');
           if (textEl) textEl.style.fontSize = `${fontSize.toFixed(1)}px`;
-          if (authorEl) authorEl.style.fontSize = `${metaSize.toFixed(1)}px`;
         }
         body.w = cardW;
-        body.h = body.el.offsetHeight || Math.round(115 * scale);
+        body.h = body.el.offsetHeight || Math.round(105 * scale);
       }
 
       function syncOrbitStage(items, newlyAddedIds) {
@@ -1460,13 +1503,13 @@
             const tx = -ny * b.orbitDir;
             const ty = nx * b.orbitDir;
 
-            b.vx += tx * 3.5 * dt;
-            b.vy += ty * 3.5 * dt;
+            b.vx += tx * 1.2 * dt;
+            b.vy += ty * 1.2 * dt;
 
             // Clamp to dreamy slow-motion speed
             const spd = Math.hypot(b.vx, b.vy) || 1;
-            const minSpd = 12;
-            const maxSpd = 30;
+            const minSpd = 14;
+            const maxSpd = 32;
             if (spd > maxSpd) {
               b.vx = (b.vx / spd) * maxSpd;
               b.vy = (b.vy / spd) * maxSpd;
@@ -1517,39 +1560,27 @@
             }
           }
 
-          // Gentle card-to-card separation so responses don't cover each other
-          for (let i = 0; i < list.length; i++) {
-            for (let j = i + 1; j < list.length; j++) {
-              const a = list[i];
-              const b = list[j];
-              const overlapX = Math.min(a.x + a.w + 8, b.x + b.w + 8) - Math.max(a.x, b.x);
-              const overlapY = Math.min(a.y + a.h + 8, b.y + b.h + 8) - Math.max(a.y, b.y);
-              if (overlapX > 0 && overlapY > 0) {
-                const acx = a.x + a.w / 2;
-                const acy = a.y + a.h / 2;
-                const bcx = b.x + b.w / 2;
-                const bcy = b.y + b.h / 2;
-                const sepX = acx - bcx;
-                const sepY = acy - bcy;
-                const sepD = Math.hypot(sepX, sepY) || 1;
-                const pushAmt = Math.min(overlapX, overlapY) * 0.14;
-                const ux = sepX / sepD;
-                const uy = sepY / sepD;
-                a.x += ux * pushAmt;
-                a.y += uy * pushAmt;
-                b.x -= ux * pushAmt;
-                b.y -= uy * pushAmt;
-                a.vx += ux * 4 * dt;
-                a.vy += uy * 4 * dt;
-                b.vx -= ux * 4 * dt;
-                b.vy -= uy * 4 * dt;
-              }
-            }
-          }
+          // Elastic card-to-card bounce so responses bounce off each other instead of clogging
+          resolveCardCollisions(list, 12);
 
-          // Apply final transforms
+          // Re-clamp against outer walls & QR wall after card bounces
           for (let i = 0; i < list.length; i++) {
             const b = list[i];
+            if (b.x < pad) b.x = pad;
+            else if (b.x + b.w > stageW - pad) b.x = Math.max(pad, stageW - pad - b.w);
+            if (b.y < pad) b.y = pad;
+            else if (b.y + b.h > stageH - pad) b.y = Math.max(pad, stageH - pad - b.h);
+
+            const nbx = b.x + b.w / 2;
+            const nby = b.y + b.h / 2;
+            const rdx = nbx - cx;
+            const rdy = nby - cy;
+            const rdist = Math.hypot(rdx, rdy) || 1;
+            const minCenterDist = qrWallRadius + Math.hypot(b.w / 2, b.h / 2) * 0.86;
+            if (rdist < minCenterDist) {
+              b.x += (rdx / rdist) * (minCenterDist - rdist);
+              b.y += (rdy / rdist) * (minCenterDist - rdist);
+            }
             b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
           }
 
@@ -1573,10 +1604,11 @@
       }
 
       function computeSideOrbitScale(count, openW, stageH) {
-        const usableArea = Math.max(120000, openW * stageH);
-        const perCardBudget = (usableArea * 0.58) / Math.max(1, count);
-        const rawScale = Math.sqrt(perCardBudget / (290 * 145));
-        return Math.min(1.08, Math.max(0.42, rawScale));
+        const usableArea = Math.max(100000, openW * stageH);
+        const perCardBudget = (usableArea * 0.36) / Math.max(1, count);
+        const rawScale = Math.sqrt(perCardBudget / (245 * 125));
+        const widthCap = Math.min(0.95, Math.max(0.42, (openW * 0.44) / 240));
+        return Math.min(widthCap, Math.max(0.42, rawScale));
       }
 
       function syncOrbitRightStage(items, newlyAddedIds) {
@@ -1677,12 +1709,12 @@
             const tx = (-dy / dist) * b.driftDir;
             const ty = (dx / dist) * b.driftDir;
 
-            b.vx += tx * 3.0 * dt;
-            b.vy += ty * 3.0 * dt;
+            b.vx += tx * 1.1 * dt;
+            b.vy += ty * 1.1 * dt;
 
             const spd = Math.hypot(b.vx, b.vy) || 1;
-            const minSpd = 12;
-            const maxSpd = 30;
+            const minSpd = 14;
+            const maxSpd = 32;
             if (spd > maxSpd) {
               b.vx = (b.vx / spd) * maxSpd;
               b.vy = (b.vy / spd) * maxSpd;
@@ -1711,34 +1743,26 @@
             }
           }
 
-          // Gentle card-to-card separation so all responses remain readable
-          for (let i = 0; i < list.length; i++) {
-            for (let j = i + 1; j < list.length; j++) {
-              const a = list[i];
-              const b = list[j];
-              const overlapX = Math.min(a.x + a.w + 8, b.x + b.w + 8) - Math.max(a.x, b.x);
-              const overlapY = Math.min(a.y + a.h + 8, b.y + b.h + 8) - Math.max(a.y, b.y);
-              if (overlapX > 0 && overlapY > 0) {
-                const sepX = (a.x + a.w / 2) - (b.x + b.w / 2);
-                const sepY = (a.y + a.h / 2) - (b.y + b.h / 2);
-                const sepD = Math.hypot(sepX, sepY) || 1;
-                const pushAmt = Math.min(overlapX, overlapY) * 0.14;
-                const ux = sepX / sepD;
-                const uy = sepY / sepD;
-                a.x += ux * pushAmt;
-                a.y += uy * pushAmt;
-                b.x -= ux * pushAmt;
-                b.y -= uy * pushAmt;
-                a.vx += ux * 4 * dt;
-                a.vy += uy * 4 * dt;
-                b.vx -= ux * 4 * dt;
-                b.vy -= uy * 4 * dt;
-              }
-            }
-          }
+          // Elastic card-to-card bounce so responses bounce cleanly off each other instead of clogging
+          resolveCardCollisions(list, 12);
 
+          // Re-clamp inside open left space after card bounces
           for (let i = 0; i < list.length; i++) {
             const b = list[i];
+            if (b.x < pad) {
+              b.x = pad;
+              b.vx = Math.abs(b.vx);
+            } else if (b.x + b.w > rightWall) {
+              b.x = Math.max(pad, rightWall - b.w);
+              b.vx = -Math.abs(b.vx);
+            }
+            if (b.y < pad) {
+              b.y = pad;
+              b.vy = Math.abs(b.vy);
+            } else if (b.y + b.h > stageH - pad) {
+              b.y = Math.max(pad, stageH - pad - b.h);
+              b.vy = -Math.abs(b.vy);
+            }
             b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
           }
 
